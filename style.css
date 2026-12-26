@@ -180,4 +180,4 @@ figure svg text{font-family:Lexend,sans-serif;fill:var(--ink)}figcaption{font-si
 .part{cursor:pointer}.part:hover rect,.part.on rect{stroke:var(--orange);stroke-width:4}
 .q,.q button,.q p,.q code{min-width:0;overflow-wrap:anywhere}
 /* the code font joins >= and != into one symbol: show pupils exactly what to type */
-*{font-variant-ligatures:none}
+*{font-variant-ligatures:none!important}
