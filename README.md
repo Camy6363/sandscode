@@ -4,7 +4,7 @@ Free, interactive National 5 Computing Science lessons for pupils in Scotland. N
 
 - 83 step-by-step lessons across software, systems, databases and web
 - Python, SQL and HTML that pupils run and check in the page
-- Quizzes, exam-style questions, a full 80-mark practice paper and six games
+- Quizzes, exam-style questions, a full 80-mark practice paper and seven games, including a daily climb called Rare Air
 
 ## Put it online with GitHub Pages
 
