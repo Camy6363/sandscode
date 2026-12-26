@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>SandsCode</title>
+<meta name="claude:search" content="SandsCode is a free interactive website for National 5 Computing Science in Scotland. Pupils read short lessons, run Python, SQL and HTML in the page, use binary, bitmap and diagram tools, and take quizzes, with no account. Blue and indigo design. Also known as an N5 Computing revision site or course website.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free interactive National 5 Computing Science lessons, coding practice and quizzes. No account needed.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Lexend:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="teacher.css">
+<link rel="stylesheet" href="games.css">
+<link rel="stylesheet" href="learn.css">
+<link rel="stylesheet" href="motion.css">
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<header>
+  <a class="logo" href="#home" aria-label="SandsCode home"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4c5fe0"/><path d="M12 9 6 16l6 7M20 9l6 7-6 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>SandsCode</a>
+  <nav aria-label="Main">
+    <a href="#sdd">Software</a><a href="#cs">Systems</a><a href="#ddd">Databases</a><a href="#wdd">Web</a><a href="#games">Games</a><a href="#playground">Playground</a><a href="#papers">Exam</a>
+  </nav>
+  <div class="find"><input id="search" type="search" placeholder="Search lessons" aria-label="Search lessons" autocomplete="off"><div id="hits" hidden></div></div>
+  <button class="tog seeker" type="button" data-for="seek" aria-expanded="false" aria-label="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 20.500 20.500"/></svg></button>
+  <button class="tog m" type="button" data-for="menu" aria-expanded="false" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+</header>
+<main id="main" tabindex="-1"><p style="padding:40px 16px">Loading the lessons…</p></main>
+<footer>
+  <div><b>SandsCode</b><p>Free National 5 Computing Science lessons for any pupil in Scotland. No account. Your progress is saved only on this device.</p></div>
+  <div><a href="#sdd">Software design and development</a><a href="#cs">Computer systems</a><a href="#ddd">Database design and development</a><a href="#wdd">Web design and development</a></div>
+  <div><a href="#playground">Playground</a><a href="#papers">Exam and past papers</a><a href="#higher">Higher</a></div>
+  <p class="small">SandsCode is independent. It is not run or endorsed by Qualifications Scotland. Python runs on Skulpt and SQL runs on sql.js, both open source. The Python lessons were inspired by the Python Programming booklet by Mr Jack, Dalziel High School.</p>
+</footer>
+<script src="content-sdd.js"></script>
+<script src="content-cs.js"></script>
+<script src="content-ddd.js"></script>
+<script src="content-wdd.js"></script>
+<script src="figures.js"></script>
+<script src="editors.js"></script>
+<script src="widgets.js"></script>
+<script src="bank.js"></script>
+<script src="trace.js"></script>
+<script src="exam.js"></script>
+<script src="games.js"></script>
+<script src="games-arcade.js"></script>
+<script src="voice-data.js"></script>
+<script src="teacher.js"></script>
+<script src="paper-data.js"></script>
+<script src="paper.js"></script>
+<script src="motion.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

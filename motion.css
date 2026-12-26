@@ -1,0 +1,63 @@
+/* Movement. Everything here stops for people who ask for less motion, or who use the switch in the footer. */
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}@keyframes grow{from{transform:scaleX(0)}}@keyframes pop{40%{transform:scale(1.025)}}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}@keyframes drift{to{transform:translateX(-50%)}}@keyframes blink{50%{opacity:0}}@keyframes read{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes stamp{from{transform:scale(0) rotate(-40deg)}60%{transform:scale(1.2)}}
+
+/* page changes: the header stays put, the page slides up softly */
+header{view-transition-name:head}::view-transition-group(head){z-index:2}
+@keyframes out{to{opacity:0}}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+::view-transition-old(root){animation:out .12s ease both}::view-transition-new(root){animation:in .34s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* header: frosted, with a pill that slides to the page you are on */
+header{background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border-bottom-color:color-mix(in srgb,var(--line) 60%,transparent)}
+header nav{position:relative}.pill{position:absolute;left:0;top:0;height:44px;border-radius:22px;background:var(--panel);z-index:-1;opacity:0;transition:transform .38s cubic-bezier(.3,1.3,.5,1),width .38s cubic-bezier(.3,1.3,.5,1),opacity .2s}
+@media(min-width:1041px){header nav a{border-radius:22px}header nav a.on,header nav a:hover{background:none}}@media(max-width:1040px){.pill{display:none}}
+.logo svg{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.logo:hover svg{transform:rotate(-8deg) scale(1.08)}
+@supports(animation-timeline:scroll()){body:has(.lesson) header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#4c5fe0,#8f6bff,#e07b39);transform-origin:left;animation:read linear both;animation-timeline:scroll(root)}}
+
+/* buttons */
+.btn{transition:transform .16s,background .2s,box-shadow .2s}.btn:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 8px 20px #1a236038}.btn:not(:disabled):active{transform:scale(.97);box-shadow:none}
+.ed .btn:hover{box-shadow:none}.chip{transition:transform .14s,background .2s}.chip:active:enabled{transform:scale(.95)}
+.bar i,.meter .bar i{transform-origin:left;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+
+/* home banner: the scene is drawn on a canvas by motion.js */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#0c1033 0,#1a2268 50%,#4b46b0 100%);grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);padding-top:clamp(40px,5vw,76px);padding-bottom:clamp(130px,13vw,190px)}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero h1{font-size:clamp(37px,4.9vw,62px);line-height:1.06;letter-spacing:-.035em}.hero h1 em{color:#b9ceff}
+.hero>div>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}.hero>div>:nth-child(2){animation-delay:.08s}.hero>div>:nth-child(3){animation-delay:.16s}.hero>div>:nth-child(4){animation-delay:.24s}
+.hero .ed{animation:rise .8s .2s cubic-bezier(.2,.8,.2,1) both;border-radius:20px;border-color:#7f8df055;box-shadow:0 30px 80px #05082a99,0 0 0 6px #ffffff12}
+.hero+.sec{padding-top:26px}@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero .row>.btn{min-height:52px;padding:10px 24px;border-radius:26px;font-size:17px}
+
+/* banners on other pages: two ranges of hills slide past at different speeds */
+.top{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,var(--g1),var(--g2));padding-bottom:clamp(54px,6vw,84px)}
+.top::before,.top::after{content:"";position:absolute;left:0;bottom:-1px;width:200%;height:110px;z-index:-1;background:repeat-x 0 100%/50% 100%;animation:drift 90s linear infinite}
+.top::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 110' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' fill-opacity='.1' d='M0 60C90 60 130 14 220 14s120 50 210 50 130-54 230-54 130 62 230 62 120-36 180-36 80 24 130 24v50H0z'/%3E%3C/svg%3E")}
+.top::after{height:70px;animation-duration:50s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 70' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' fill-opacity='.12' d='M0 40c110 0 150-30 260-30s170 40 300 40 160-34 280-34 190 24 360 24v30H0z'/%3E%3C/svg%3E")}
+.head .tile{animation:stamp .5s cubic-bezier(.3,1.3,.5,1) both}
+
+/* cards that light up under the pointer */
+.tcard,.gcard,.chap,.opts>*{position:relative}.tcard::after,.gcard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0),#ffffff38,transparent 70%)}.tcard:hover::after,.gcard:hover::after{opacity:1}
+.tcard,.gcard{transition:transform .3s cubic-bezier(.2,.9,.3,1.2),box-shadow .3s}.tcard:hover,.gcard:hover{transform:translateY(-6px);box-shadow:0 22px 46px #1a236052}
+.chap{transition:transform .2s,border-color .2s,box-shadow .2s}.chap:hover{transform:translateY(-3px);box-shadow:0 12px 26px #1a236026}.chap .tick{transition:background .2s,color .2s}.chap:hover .tick{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
+.gcard .art{overflow:hidden;height:150px}.gcard .art svg{width:76px;height:76px;transition:transform .45s cubic-bezier(.3,1.7,.5,1)}.gcard:hover .art svg{transform:scale(1.18) rotate(-6deg)}
+.tcard.wide{background:linear-gradient(120deg,var(--g1),var(--g2))}
+
+/* topic cards: each has a tiny demo of the topic itself */
+.demo{grid-column:1/-1;height:150px;margin:6px 0 12px;border-radius:18px;background:#0a0e2f8f;box-shadow:inset 0 0 0 1px #ffffff1f;padding:16px 20px;overflow:hidden;font:15px/1.6 "Fira Code",Consolas,monospace;font-variant-ligatures:none;color:#eef1ff}
+.d-sdd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 16px;white-space:pre}.d-sdd p{margin:0 -8px;padding:2px 8px;border-radius:7px;transition:background .2s;color:inherit}.d-sdd p.on{background:#ffd16633}.d-sdd div:last-child{border-left:1px solid #ffffff2b;padding-left:16px;color:#a6e8c4}.d-sdd span{display:block;animation:rise .25s both}
+.d-cs{display:grid;align-content:center;gap:12px;text-align:center}.d-cs div{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}.d-cs i{font-style:normal;font-weight:500;font-size:21px;line-height:46px;border-radius:10px;background:#ffffff1c;transition:background .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}.d-cs i.on{background:#fff;color:#41279f;transform:translateY(-4px)}.d-cs b{font-size:24px;line-height:1.2}
+.d-ddd{font-size:14px;line-height:1.5}.tcard .d-ddd p{margin:0 0 8px;color:#ffd58a;white-space:nowrap}.d-ddd div{display:grid;grid-template-columns:1.1fr 1.1fr .5fr;padding:2px 10px;border-radius:7px;transition:opacity .35s,background .35s,transform .35s}.d-ddd div.off{opacity:.4}.d-ddd div.yes{background:#ffffff26;transform:translateX(5px)}
+.d-wdd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:center}.d-wdd .src{display:grid;gap:2px;font-size:14px}.d-wdd .src span{opacity:.35;transition:opacity .3s;white-space:nowrap}.d-wdd .src .on{opacity:1}.d-wdd .pg{height:118px;border-radius:12px;background:#fff;padding:26px 14px 10px;position:relative;display:grid;gap:7px;align-content:start}.d-wdd .pg::before{content:"";position:absolute;left:12px;top:10px;width:6px;height:6px;border-radius:50%;background:#e07b39;box-shadow:11px 0 #f0c35a,22px 0 #6fc795}.d-wdd .pg i{display:block;border-radius:5px;transform:scale(0);opacity:0;transform-origin:left;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .2s,background .4s}.d-wdd .pg i.on{transform:none;opacity:1}
+.d-wdd i:nth-child(1){height:14px;width:62%;background:#3c4266}.d-wdd.css i:nth-child(1){background:#8436c0}.d-wdd i:nth-child(2){height:36px;background:linear-gradient(170deg,#a9d4f5 45%,#5b6fa8 46% 70%,#2f5f9e 71%)}.d-wdd i:nth-child(3){height:7px;background:#c6cbe2}
+@media(max-width:420px){.demo{padding:14px}.d-sdd,.d-ddd,.d-wdd .src{font-size:13px}.d-cs i{font-size:18px;line-height:38px}.d-cs div{gap:5px}}
+
+/* things ease into place as you scroll. They are never fully hidden */
+@supports(animation-timeline:view()){@keyframes settle{from{opacity:.35;transform:translateY(26px)}}
+.sec>h2,.topics>*,.games>*,.how>*,.list>.chap,.stage,.wrap>.card{animation:settle linear both;animation-timeline:view();animation-range:entry 0 entry 150px}}
+
+/* right and wrong answers */
+.q button{transition:border-color .2s,transform .15s}.q button:hover:enabled{transform:translateX(4px)}.q button.r{animation:pop .35s}.q button.w{animation:shake .4s}.q .why{animation:rise .3s both}
+.task{transition:border-color .4s,box-shadow .6s}.task.won{box-shadow:0 0 0 6px color-mix(in srgb,var(--good) 22%,transparent)}.task.passed .got .ic{animation:stamp .45s cubic-bezier(.3,1.3,.5,1)}.fb.no{animation:shake .35s}
+.track i{transition:background .5s}.burst{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.motion{border:1px solid #6474d8;background:none;color:#dfe5ff;border-radius:22px;min-height:44px;padding:4px 18px;margin-top:10px;cursor:pointer}.motion:hover{background:#ffffff14}

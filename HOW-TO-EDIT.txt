@@ -1,0 +1,76 @@
+SandsCode: how to edit a lesson
+Lessons are plain text in content-sdd.js, content-cs.js, content-ddd.js and content-wdd.js.
+
+@Group name                         starts a group of lessons
+# Title | web-name | summary        starts a lesson
+## Heading, - bullet, 1. step, | table | row |
+**bold**  ~code~  [link text](https://...)
+
+Blocks start with ::: and a type, and end with ::: on its own line.
+:::py  :::sql  :::web               code pupils can run
+:::code py                          code to read only
+:::trace Title                      Python that pupils step through one line at a time (see below)
+:::key  :::mistake                  coloured boxes
+:::exam                             question, a line of ===, model answer
+:::sort Title                       instruction, then lines of  item = group  (or put lines in order, see below)
+:::fig name  :::w name              a drawing (figures.js) or a tool (names are listed below)
+:::task py                          prompt === starter === solution === tests
+   Python test:  input;input -> text it must show && more text && !text it must not show   (use - for no inputs)
+   Code test:    code:pattern => message
+   Web test:     css-selector => message   or   re:pattern => message
+   SQL tasks need no tests. The pupil's answer is compared with your solution.
+:::quiz                             ?? question, + right answer, - wrong answers, ! explanation
+Do not use backticks in lesson text.
+
+TRACES
+The panel shows the line that has just run, the variables, any arrays, the output and a sentence that
+explains the line with the real values in it. You only write the program.
+
+:::trace Which message is shown?
+temp = int(input("Temperature: "))
+if temp < 4:
+    print("Watch for ice")
+else:
+    print("Roads should be clear")
+===
+2
+9
+:::
+
+- With no input() in the program, leave out the === part.
+- After ===, each line is one run. The pupil gets a button for each run when there is more than one.
+- If a run needs several inputs, put ; between them:  5; 3; 10
+- It understands: = (names and array places), + - * / // % **, == != < > <= >=, and, or, not,
+  if, elif, else, for ... in range(...), while, lists, indexes, print, input, int, float, str, len, round, comments.
+- It does not understand: import, random, def, append, f"..." strings, for ... in a list. Use :::py for those.
+- A program that crashes, such as scores[5] in an array of 5, stops with the error on that line. That is useful for teaching.
+- Keep it to about 30 steps so pupils reach the end.
+
+PUT IN ORDER
+:::sort Make a sandwich
+[order]
+Put the steps in order.
+Get two slices
+Add the filling
+Press together
+:::
+Write the lines in the right order. The page mixes them up. Use [order code] for code, which keeps the
+spaces at the start of each line. Only use it when there is one right order.
+
+TOOLS: write :::w name, then ::: on the next line
+Software   build-structure  build a structure diagram        build-flow    build a flowchart
+           build-screen     build a program wireframe        logic         and, or, not switches
+           test-bug         find a bug with test data
+           parts-for, parts-if   tap each part of the code to see what it is
+Web        parts-tag (an h1), parts-link, parts-css          play-css      style a heading live
+           build-page       arrange a page from a plan       quality, sampling   file size and quality
+Systems    binary, make-number, todenary, tobinary, float, floatdrill, ascii, bitmap, vector, cpu,
+           translate, power, firewall, encrypt
+Databases  parts-sql, build-query (live answer), test-rows (AND and OR), match-keys (joins),
+           build-erd, build-dictionary
+
+The practice paper
+paper-data.js holds each question: text in HTML, then parts with id, m (marks), l (lesson to revise) and a (marking scheme, HTML). Marks must add up to 55, 25 and 25.
+
+Movement
+motion.css and motion.js hold all of the movement. Delete their two lines from index.html and the site works without it.
