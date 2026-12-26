@@ -179,3 +179,5 @@ figure svg text{font-family:Lexend,sans-serif;fill:var(--ink)}figcaption{font-si
 .exam{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:26px 0}.exam summary{cursor:pointer;color:var(--link);font-weight:500;min-height:44px;display:flex;align-items:center}.exam p{margin:8px 0;white-space:pre-wrap}
 .part{cursor:pointer}.part:hover rect,.part.on rect{stroke:var(--orange);stroke-width:4}
 .q,.q button,.q p,.q code{min-width:0;overflow-wrap:anywhere}
+/* the code font joins >= and != into one symbol: show pupils exactly what to type */
+*{font-variant-ligatures:none}
