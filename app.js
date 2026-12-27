@@ -191,6 +191,7 @@ function lesson(l) {
   if (GAMES.length) opt('games', 'Games', 'Pick a game and a topic', '#games');
   const acts = a.querySelector('.acts'); acts.firstChild.onclick = () => jump(pick.querySelector('h2'));
   const ex = el(exam ? `<button class="btn alt" type="button">${icon('exam')}Exam question</button>` : `<a class="btn alt" href="#papers">${icon('exam')}Exam practice</a>`); if (exam) ex.onclick = () => jump(exam); acts.append(ex);
+  const jot = typeof takeNote === 'function' && takeNote(l.id); if (jot) a.append(jot);
   a.append(pick, drawQuiz('Quick quiz', quizFor(l), (r, n) => { if (r / n >= .7) { mark(l.id); lab(); } }));
   const past = typeof PASTLINKS === 'function' && PASTLINKS(l.id); if (past) { const s = el('<section class="step"></section>'); s.append(past); a.append(s); }
   const end = el('<div class="end"></div>'); end.append(mk); a.append(end);

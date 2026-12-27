@@ -74,3 +74,7 @@ paper-data.js holds each question: text in HTML, then parts with id, m (marks), 
 
 Movement
 motion.css and motion.js hold all of the movement. Delete their two lines from index.html and the site works without it.
+
+DEFINITIONS
+The Take a note boxes and the course checklist both use checklist.js. Each line is  term | definition | lesson.
+The examples on the checklist are in examples.js.

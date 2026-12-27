@@ -182,6 +182,18 @@ document.head.append(el(`<style>
 .ck.hide li:not(.open) .def,.ck.hide li:not(.open) .egb,.ck.hide li:not(.open) .ck-ex{display:none}.ck .peek{display:none}.ck.hide .peek{display:inline-flex;align-items:center;min-height:44px;border:0;background:none;padding:0 16px 0 0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}.ck.hide li.open .peek{display:none}
 @media(max-width:760px){.ck li{grid-template-columns:minmax(0,1fr)}.ck-r button{flex:1;padding:0 6px}}
 </style>`));
+// The "Take a note" box near the end of each lesson. It uses the definitions above, so there is one place to edit them.
+document.head.append(el(`<style>
+.jot{position:relative;border-radius:22px;padding:41px 28px 20px 64px;margin:28px 0;background:repeating-linear-gradient(transparent 0 35px,light-dark(#dfe3f7,#2b3268) 35px 36px),light-dark(#fffdf4,#191e46);border:1px solid var(--line)}.jot::before{content:"";position:absolute;inset:0 auto 0 44px;width:2px;background:light-dark(#efb0a4,#8a4a52)}
+.jot h2{margin:0;font-size:26px;line-height:36px}.jot p{margin:0 0 36px;line-height:36px;max-width:none}.jot dl{margin:0}.jot dt{font-weight:600;line-height:36px;font-size:18px}.jot dd{margin:0;line-height:36px}.jot label{margin-top:28px;display:flex;gap:12px;align-items:center;min-height:44px;font-weight:500;cursor:pointer}.jot input{width:24px;height:24px;flex:none;accent-color:var(--blue)}
+@media(max-width:560px){.jot{padding:41px 16px 18px 40px}.jot::before{left:26px}}
+</style>`));
+function takeNote(id) {
+  const t = CHECKLIST.flatMap(g => g.a).filter(x => x.l === id); if (!t.length) return null;
+  const box = el(`<section class="jot"><h2>Take a note</h2><p>Copy ${t.length > 1 ? 'these definitions' : 'this definition'} into your jotter. You need to know ${t.length > 1 ? 'them' : 'it'} for the exam.</p><dl>${t.map(x => `<dt>${esc(x.n)}</dt><dd>${esc(x.d)}</dd>`).join('')}</dl><label><input type="checkbox"> I have written this down</label></section>`), c = box.querySelector('input');
+  c.checked = !!store.get('jotter', {})[id]; c.onchange = () => { const j = store.get('jotter', {}); if (c.checked) j[id] = 1; else delete j[id]; store.set('jotter', j); };
+  return box;
+}
 function checklist() {
   const S = {area: 'all', only: false, hide: false, marks: {}, ...store.get('check', {})}, save = () => store.set('check', S), key = (g, x) => `${g.t}:${x.n}:${g.h}`;
   main.innerHTML = banner({i: 'exam', h: 'Course checklist', p: 'Every term in the course, with a definition to learn and an example.', back: ['papers', 'Exam and past papers']});
