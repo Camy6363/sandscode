@@ -3,174 +3,174 @@
 // The term names are the ones the course uses. The definitions are written for SandsCode.
 const CHECKLIST = (() => { const out = []; `
 @sdd|Development process
-Iterative | Earlier stages can be repeated. If you find a problem later on, you go back, fix it and carry on. | process
-Analysis | Work out the purpose and the functional requirements. | process
-Design | Plan the solution before writing any code. | process
-Implementation | Turn the design into working code. | process
-Testing | Run the program with chosen data to find errors. | process
-Documentation | Write the guides that explain how to use the program and how it works. | process
-Evaluation | Judge how good the finished program is. | process
+Iterative | An iterative process is one where earlier stages can be repeated. If a problem is found later on, the team goes back, fixes it and carries on. | process
+Analysis | Analysis is the stage where the purpose and functional requirements of the program are worked out. | process
+Design | Design is the stage where the solution is planned before any code is written. | process
+Implementation | Implementation is the stage where the design is turned into working code. | process
+Testing | Testing is the stage where the program is run with chosen data to find errors. | process
+Documentation | Documentation is the stage where guides are written to explain how to use the program and how it works. | process
+Evaluation | Evaluation is the stage where the finished program is judged on its fitness for purpose, efficiency, robustness and readability. | process
 @sdd|Analysis
-Purpose | A short description of what the program is for. | requirements
-Functional requirements | What the program must do, listed as inputs, processes and outputs. | requirements
-Inputs | The data that goes into the program. | requirements
-Processes | What the program does with the data. | requirements
-Outputs | The results that the program displays. | requirements
+Purpose | The purpose is a short description of what the program is for. | requirements
+Functional requirements | Functional requirements state what the program must do. They are listed as inputs, processes and outputs. | requirements
+Inputs | Inputs are the data that goes into the program. | requirements
+Processes | Processes are what the program does with the data. | requirements
+Outputs | Outputs are the results that the program displays. | requirements
 @sdd|Design
-Structure diagram | A tree of boxes that breaks a problem into smaller steps. | structure-diagrams
-Flowchart | Shapes joined by arrows that show the order of the steps. | flowcharts
-Pseudocode | The steps of the program written in plain, code-like English. | pseudocode
-Wireframe | A sketch of the screen that shows where the inputs and outputs go. | wireframes
+Structure diagram | A structure diagram uses a tree of boxes to break a problem into smaller steps. | structure-diagrams
+Flowchart | A flowchart uses shapes joined by arrows to show the order of the steps in a program. | flowcharts
+Pseudocode | Pseudocode is a design written in plain, code-like English. It does not have to follow the rules of a programming language. | pseudocode
+Wireframe | A wireframe is a sketch of the user interface. It shows where the inputs and outputs will go. | wireframes
 @sdd|Data types and structures
-Character | One letter, digit or symbol. | data-types
-String | A list of characters. | data-types
-Integer | A positive or negative whole number. | data-types
-Real | A number with a decimal point. | data-types
-Boolean | A value that can only be true or false. | data-types
-1-D array | One variable that stores a list of values of the same data type. Each value has an index. | arrays
+Character | A character is a single letter, digit or symbol. | data-types
+String | A string is a list of characters, such as a word or a sentence. | data-types
+Integer | An integer is a positive or negative whole number, or zero. | data-types
+Real | A real number is a number with a decimal point. | data-types
+Boolean | A Boolean is a value that can only be true or false. | data-types
+1-D array | A 1-D array is a data structure that stores a list of values of the same data type under one name. Each value has an index. | arrays
 @sdd|Computational constructs
-Assignment | Giving a variable a value. | variables
-Arithmetic operations | Add, subtract, multiply, divide and raise to a power. | arithmetic
-Concatenation | Joining strings together. | concatenation
-Selection | Choosing which code to run, depending on a condition. | selection
-Simple condition | A condition with only one comparison, such as age > 12. | selection
-Complex condition | Two or more simple conditions joined by a logical operator. | logical-operators
-Logical operators | AND, OR and NOT. AND needs both sides to be true. OR needs at least one. NOT swaps true and false. | logical-operators
-Fixed loop | Repeats code a set number of times. | fixed-loops
-Conditional loop | Repeats code while a condition is true, or until it becomes true. The number of repeats is not known at the start. | conditional-loops
-Predefined function | Code that is already written and built into the language, ready for you to use. | functions
-Random | A predefined function that gives a random number between two limits. | functions
-Round | A predefined function that rounds a real number to a chosen number of decimal places. | functions
-Length | A predefined function that counts the characters in a string, or the values in an array. | functions
+Assignment | Assignment means giving a value to a variable. | variables
+Arithmetic operations | Arithmetic operations are add, subtract, multiply, divide and raise to a power. | arithmetic
+Concatenation | Concatenation means joining strings together. | concatenation
+Selection | Selection means choosing which code to run, depending on whether a condition is true or false. | selection
+Simple condition | A simple condition makes only one comparison, such as age > 12. | selection
+Complex condition | A complex condition is two or more simple conditions joined by AND or OR. | logical-operators
+Logical operators | The logical operators are AND, OR and NOT. AND needs both conditions to be true. OR needs at least one to be true. NOT swaps true and false. | logical-operators
+Fixed loop | A fixed loop repeats code a set number of times. The number of repeats is known before the loop starts. | fixed-loops
+Conditional loop | A conditional loop repeats code while a condition is true, or until a condition becomes true. The number of repeats is not known at the start. | conditional-loops
+Predefined function | A predefined function is code that has already been written and is built into the programming language. | functions
+Random | The random function creates a random number between two limits. | functions
+Round | The round function rounds a real number to a chosen number of decimal places. | functions
+Length | The length function counts the characters in a string or the values in an array. | functions
 @sdd|Standard algorithms
-Input validation | Keeps asking the user until the input is acceptable. | input-validation
-Running total within a loop | Starts a total at 0, then adds a value to it each time the loop repeats. | running-total
-Traversing a 1-D array | Uses a loop to visit every value in an array, from first to last. | traversing
+Input validation | Input validation is a standard algorithm that keeps asking the user for a value until it is acceptable. | input-validation
+Running total within a loop | A running total within a loop is a standard algorithm that starts a total at 0, then adds a value to it each time the loop repeats. | running-total
+Traversing a 1-D array | Traversing a 1-D array is a standard algorithm that uses a loop to visit every value in the array, from first to last. | traversing
 @sdd|Testing
-Test table | A table of test data with the expected result and the actual result. | test-data
-Normal test data | Sensible data inside the limits. It should be accepted. | test-data
-Extreme test data | The lowest and highest values that are allowed. It should be accepted. | test-data
-Exceptional test data | Data that is not allowed. It should be rejected. | test-data
-Syntax error | A mistake in the rules of the language, so the program will not run. | errors
-Execution error | A mistake that makes the program crash while it is running. | errors
-Logic error | The program runs but gives the wrong result. | errors
+Test table | A test table lists the test data with the expected result and the actual result of each test. | test-data
+Normal test data | Normal test data is sensible data inside the limits. The program should accept it. | test-data
+Extreme test data | Extreme test data is the lowest and highest values that are allowed. The program should accept it. | test-data
+Exceptional test data | Exceptional test data is data that is not allowed, such as a number that is too big or text instead of a number. The program should reject it. | test-data
+Syntax error | A syntax error is a mistake in the rules of the programming language, such as a missing bracket. The program will not run. | errors
+Execution error | An execution error is a mistake that makes the program crash while it is running, such as dividing by zero. | errors
+Logic error | A logic error is a mistake in the thinking behind the code. The program runs but gives the wrong result. | errors
 @sdd|Evaluation
-Fitness for purpose | The program meets all of its functional requirements. | evaluation
-Efficient use of coding constructs | The code uses loops, arrays and suitable selection to avoid repeated or wasted code. | evaluation
-Robustness | The program copes with unexpected input without crashing. | evaluation
-Readability | Another programmer can easily understand the code. | evaluation
-Internal commentary | Comments in the code that explain what it does. | comments
-Meaningful identifiers | Variable names that describe what they store. | evaluation
-Indentation | Spaces at the start of a line that show which code is inside a loop or an if. | indentation
-White space | Blank lines that separate the parts of a program. | evaluation
+Fitness for purpose | A program is fit for purpose if it meets all of its functional requirements. | evaluation
+Efficient use of coding constructs | Efficient code uses suitable constructs, such as loops and arrays, so that code is not repeated and the computer does no unnecessary work. | evaluation
+Robustness | A robust program copes with unexpected input without crashing. | evaluation
+Readability | A readable program is easy for another programmer to understand. | evaluation
+Internal commentary | Internal commentary is the comments inside the code that explain what it does. | comments
+Meaningful identifiers | Meaningful identifiers are names for variables that describe what they store. | evaluation
+Indentation | Indentation is the space at the start of a line. It shows which code belongs inside a loop or a selection. | indentation
+White space | White space is the blank lines that separate the parts of a program so that it is easier to read. | evaluation
 @cs|Data representation
-Binary | A number system that uses only 0 and 1. | binary-to-denary
-Denary | The everyday number system, which uses the digits 0 to 9. | binary-to-denary
-Floating-point representation | Stores a real number as a mantissa and an exponent. | floating-point
-Mantissa | The part of a floating-point number that holds its digits. | floating-point
-Exponent | The part of a floating-point number that says how far the point moves. | floating-point
-Extended ASCII | Gives each character its own 8-bit code, so there are 256 codes. | ascii
-Bit-mapped graphics | Stores a picture as a grid of pixels, with a binary code for the colour of each pixel. | bitmaps
-Vector graphics | Stores a picture as a list of objects and their attributes. | vectors
-Vector attributes | The details stored about an object, such as its co-ordinates, fill colour and line colour. | vectors
+Binary | Binary is a number system that uses only two digits, 0 and 1. | binary-to-denary
+Denary | Denary is the everyday number system. It uses the digits 0 to 9. | binary-to-denary
+Floating-point representation | Floating-point representation stores a real number in two parts, a mantissa and an exponent. | floating-point
+Mantissa | The mantissa holds the digits of a floating-point number. | floating-point
+Exponent | The exponent shows how many places the point moves in a floating-point number. | floating-point
+Extended ASCII | Extended ASCII gives each character its own 8-bit binary code. It can represent 256 characters. | ascii
+Bit-mapped graphics | Bit-mapped graphics store a picture as a grid of pixels. The colour of each pixel is stored as a binary code. | bitmaps
+Vector graphics | Vector graphics store a picture as a list of objects. Each object is described by its attributes. | vectors
+Vector attributes | Vector attributes are the details stored about an object, such as its co-ordinates, fill colour and line colour. | vectors
 @cs|Computer structure
-Processor | The part of the computer that carries out instructions. | architecture
-Registers | Small, fast storage places inside the processor. They hold the data and instructions in use right now. | architecture
-Arithmetic and logic unit (ALU) | Does the calculations and the comparisons. | architecture
-Control unit | Makes sure instructions are fetched, decoded and carried out in the right order. | architecture
-Memory | Stores programs and data while they are in use. Each location has its own unique address. | architecture
-Address bus | Carries the address of the memory location that the processor wants to use. | architecture
-Data bus | Carries data between the processor and memory, in both directions. | architecture
-Machine code | Instructions in binary, which the processor can run. | translators
-Interpreter | Translates and runs a program one line at a time. | translators
-Compiler | Translates the whole program into machine code before it runs. | translators
+Processor | The processor carries out the instructions in a program. It contains the registers, the ALU and the control unit. | architecture
+Registers | Registers are small, fast storage locations inside the processor. They hold the data and instructions being used right now. | architecture
+Arithmetic and logic unit (ALU) | The ALU is the part of the processor that does calculations and makes logical decisions, such as comparing two values. | architecture
+Control unit | The control unit makes sure that instructions are fetched, decoded and carried out in the correct order. | architecture
+Memory | Memory stores programs and data while they are in use. It is split into locations, and each one has its own unique address. | architecture
+Address bus | The address bus carries the address of the memory location that the processor wants to use. It goes one way, from the processor to memory. | architecture
+Data bus | The data bus carries data between the processor and memory. It goes both ways. | architecture
+Machine code | Machine code is instructions written in binary. It is the only language that the processor understands, so high-level code must be translated into it. | translators
+Interpreter | An interpreter translates and runs a high-level program one line at a time. It is needed every time the program runs. | translators
+Compiler | A compiler translates a whole high-level program into machine code in one go, before it runs. The machine code can then run without the compiler. | translators
 @cs|Environment and security
-Energy use | Computers use electricity. Making that electricity can release greenhouse gases. | environment
-Reducing energy use | Lower the screen brightness, change the power-down settings, or put the computer on standby. | environment
-Firewall | Checks the data going in and out of a network and blocks anything that breaks its rules. | firewalls
-Encryption | Scrambles data so that only someone with the right key can read it. | encryption
+Energy use | Computer systems use electricity. Producing that electricity can release greenhouse gases, which add to climate change. | environment
+Reducing energy use | Energy use can be reduced by changing the monitor settings, changing the power-down settings and putting the computer on standby. | environment
+Firewall | A firewall checks the data entering and leaving a network. It blocks anything that breaks its rules, which helps to stop unauthorised access. | firewalls
+Encryption | Encryption uses a key to scramble data. Anyone who intercepts it cannot understand it without the right key. | encryption
 @ddd|Analysis
-End-user requirements | What the people who will use the database want to be able to do. | requirements
-Functional requirements | The tasks the database must carry out and the data it must store. | requirements
+End-user requirements | End-user requirements are the tasks that the people using the database want to be able to do. | requirements
+Functional requirements | Functional requirements are the tasks that the database must carry out and the data that it must store. | requirements
 @ddd|UK GDPR
-Lawful, fair and transparent | There must be a legal reason to use personal data, and people must be told how it is used. | gdpr
-Declared purpose | Data can only be used for the reason that people were given. | gdpr
-Limited to what is necessary | Only collect the data that is needed. | gdpr
-Accurate | Data must be correct and kept up to date. | gdpr
-Not kept longer than necessary | Delete data when it is no longer needed. | gdpr
-Held securely | Protect data so that other people cannot see, change or lose it. | gdpr
+Lawful, fair and transparent | Personal data must be processed lawfully, fairly and transparently. There must be a legal reason to use it, and people must be told how it is used. | gdpr
+Declared purpose | Personal data must only be used for the declared purpose. This is the reason that people were given when it was collected. | gdpr
+Limited to what is necessary | Personal data must be limited to what is necessary. Do not collect more than you need. | gdpr
+Accurate | Personal data must be accurate and kept up to date. | gdpr
+Not kept longer than necessary | Personal data must not be kept for longer than necessary. Delete it when it is no longer needed. | gdpr
+Held securely | Personal data must be held securely, so that other people cannot see, change or lose it. | gdpr
 @ddd|Design
-Entity | Something you store data about, such as Dog. It becomes a table. | erd
-Attribute | One detail about an entity, such as breed. It becomes a field. | erd
-Entity-relationship diagram | A drawing of the entities, their attributes and the relationship between them. | erd
-One-to-many relationship | One record in the first table links to many records in the second. | erd
-Primary key | A field with a different value for every record, so that each one can be identified. | erd
-Foreign key | A field that holds the primary key of another table, to link the two tables. | erd
-Data dictionary | A table that lists every attribute with its type, size, keys and validation. | data-dictionary
-Attribute types | Text, number, date, time and Boolean. | data-dictionary
-Attribute size | The maximum number of characters that a text attribute can hold. | data-dictionary
-Presence check | Makes sure that a field is not left empty. | data-dictionary
-Restricted choice | Only allows values from a set list. | data-dictionary
-Field length | Checks the number of characters that are entered. | data-dictionary
-Range | Checks that a number is between two limits. | data-dictionary
-Query design | A plan with the fields, tables, search criteria and sort order. | query-design
+Entity | An entity is something that data is stored about, such as Dog. It becomes a table in the database. | erd
+Attribute | An attribute is one detail about an entity, such as breed. It becomes a field in the table. | erd
+Entity-relationship diagram | An entity-relationship diagram shows the entities, their attributes and the relationship between them. | erd
+One-to-many relationship | In a one-to-many relationship, one record in the first table links to many records in the second table. | erd
+Primary key | A primary key is a field with a unique value for every record, so that each record can be identified. | erd
+Foreign key | A foreign key is a field that holds the primary key of another table. It links the two tables. | erd
+Data dictionary | A data dictionary is a table that describes every attribute, with details such as its type, size, keys and validation. | data-dictionary
+Attribute types | The attribute types are text, number, date, time and Boolean. | data-dictionary
+Attribute size | The attribute size is the maximum number of characters that a text attribute can hold. | data-dictionary
+Presence check | A presence check makes sure that a field is not left empty. | data-dictionary
+Restricted choice | Restricted choice makes sure that the value comes from a set list. | data-dictionary
+Field length | A field length check makes sure that the right number of characters is entered. | data-dictionary
+Range | A range check makes sure that a number is between two limits. | data-dictionary
+Query design | A query design is a plan for a query. It lists the fields, tables, search criteria and sort order. | query-design
 @ddd|Implementation
-Referential integrity | Every foreign key must match a primary key that exists in the other table. | joins
-SELECT | Displays chosen fields from a table. | select
-WHERE | Only keeps the records that meet a condition. | where
-ORDER BY | Sorts the results by one or two fields. ASC goes up and DESC goes down. | order-by
-Equi-join | Joins two tables where the foreign key equals the primary key. | joins
-INSERT | Adds a new record. | insert
-UPDATE | Changes the data in existing records. | update-delete
-DELETE | Removes records from a table. | update-delete
+Referential integrity | Referential integrity means that every foreign key must match a primary key that exists in the other table. | joins
+SELECT | SELECT displays chosen fields from one or more tables. | select
+WHERE | WHERE is used to display or change only the records that meet a condition. | where
+ORDER BY | ORDER BY sorts the results of a query. ASC sorts from smallest to largest, or A to Z. DESC does the opposite. | order-by
+Equi-join | An equi-join joins two tables where the foreign key in one is equal to the primary key in the other. | joins
+INSERT | INSERT adds a new record to a table. | insert
+UPDATE | UPDATE changes the data in existing records. | update-delete
+DELETE | DELETE removes records from a table. | update-delete
 @ddd|Testing and evaluation
-Testing SQL | Compare the actual output of a query with the output that you expected. | testing
-Fitness for purpose | The database meets all of its end-user and functional requirements. | testing
-Accuracy of output | The query gives the correct results, with nothing missing and nothing extra. | testing
+Testing SQL | SQL is tested by comparing the actual output of a query with the expected output. | testing
+Fitness for purpose | A database is fit for purpose if it meets all of its end-user and functional requirements. | testing
+Accuracy of output | The output is accurate if a query gives the correct results, with nothing missing and nothing extra. | testing
 @wdd|Analysis
-End-user requirements | What the visitors want to be able to do on the website. | requirements
-Functional requirements | What the website must have, such as its pages, links and media. | requirements
+End-user requirements | End-user requirements are the tasks that visitors want to be able to do on the website. | requirements
+Functional requirements | Functional requirements state what the website must have, such as its pages, links and media. | requirements
 @wdd|Design
-Website structure | A diagram of the home page, the other pages and the links between them. | structure
-Internal link | Goes to another page on the same website. | structure
-External link | Goes to a page on a different website. | structure
-Wireframe | A sketch of a page that shows where the text, media and links go. | wireframes
-Low-fidelity prototype | A simple version made from the wireframe, often on paper, so people can try it before it is built. | wireframes
-Copyright, Designs and Patents Act 1988 | Makes it illegal to copy or share someone's text, graphics, video or audio without permission. | copyright
+Website structure | The website structure shows the home page, the other pages and the links between them. | structure
+Internal link | An internal link goes to another page on the same website. | structure
+External link | An external link goes to a page on a different website. | structure
+Wireframe | A wireframe is a sketch of a web page. It shows where the text, media and links will go. | wireframes
+Low-fidelity prototype | A low-fidelity prototype is a simple version of the website, often on paper. It is made from the wireframe so that people can try the design before it is built. | wireframes
+Copyright, Designs and Patents Act 1988 | The Copyright, Designs and Patents Act 1988 makes it illegal to copy or share someone else's text, graphics, video or audio without permission. | copyright
 @wdd|Media files
-WAV | Uncompressed sound. High quality, but a large file. | file-formats
-MP3 | Compressed sound. A smaller file, but some quality is lost. | file-formats
-JPEG | Compressed images with millions of colours. Good for photos. No transparency. | file-formats
-GIF | Up to 256 colours. Allows simple animation and transparency. | file-formats
-PNG | Compressed without losing quality. Allows transparency, but not animation. | file-formats
-Resolution | The number of pixels. More pixels give better quality and a larger file. | file-size
-Colour depth | The number of bits used for the colour of each pixel. More bits give more colours and a larger file. | file-size
-Sampling rate | The number of times a sound is measured each second. More samples give better quality and a larger file. | file-size
-Compression | Makes a file smaller, so that it takes up less storage and loads faster. | file-size
+WAV | WAV is an uncompressed sound format. The quality is high but the files are large. | file-formats
+MP3 | MP3 is a compressed sound format. The files are smaller but some quality is lost. | file-formats
+JPEG | JPEG is a compressed image format that can show millions of colours, so it suits photos. It loses some quality and does not allow transparency. | file-formats
+GIF | GIF is an image format with up to 256 colours. It allows animation and transparency. | file-formats
+PNG | PNG is an image format that is compressed without losing quality. It allows transparency but not animation. | file-formats
+Resolution | Resolution is the number of pixels in an image. A higher resolution gives better quality but a larger file. | file-size
+Colour depth | Colour depth is the number of bits used to store the colour of each pixel. A higher colour depth gives more colours but a larger file. | file-size
+Sampling rate | Sampling rate is the number of times that a sound is measured each second. A higher sampling rate gives better quality but a larger file. | file-size
+Compression | Compression makes a file smaller, so that it takes up less storage and loads faster. | file-size
 @wdd|HTML
-html, head, title and body | The tags that every page needs. The body holds what visitors see. | first-page
-Heading and paragraph | h1 to h6 make headings. p makes a paragraph. | text
-div | Groups part of a page so that you can style it. | divs
-Anchor and hyperlink | The a tag makes a link. Its href says where the link goes. | links
-Relative addressing | A file name or path within the same website, such as trails.html. | links
-Absolute addressing | A full web address, such as https://www.example.com. | links
-img | Displays an image. | media
-audio and video | Play sound and film on the page. | audio-video
-ol, ul and li | An ordered list, an unordered list and a list item. | lists
+html, head, title and body | Every web page needs the html, head, title and body tags. The title shows on the browser tab. The body holds everything that visitors see on the page. | first-page
+Heading and paragraph | The h1 to h6 tags make headings. The p tag makes a paragraph. | text
+div | The div tag groups part of a page together so that it can be styled. | divs
+Anchor and hyperlink | The a tag, called an anchor, makes a hyperlink. Its href says where the link goes. | links
+Relative addressing | A relative address is a path to a file within the same website, such as trails.html. | links
+Absolute addressing | An absolute address is the full address of a page or file, such as https://www.example.com. | links
+img | The img tag displays an image. Its src says which file to use. | media
+audio and video | The audio tag plays sound on a page. The video tag plays film. | audio-video
+ol, ul and li | The ol tag makes an ordered list and the ul tag makes an unordered list. Each item goes in an li tag. | lists
 @wdd|CSS and JavaScript
-CSS | Controls how a page looks. | css-intro
-Selector | Says which elements a CSS rule will style. | css-intro
-Text properties | font-family, font-size, color and text-align. | css-properties
-background-color | Sets the colour behind an element. | css-properties
-Class | Styles any number of elements. Its selector starts with a full stop. | css-selectors
-ID | Styles one element on a page. Its selector starts with a hash. | css-selectors
-Internal stylesheet | CSS written inside a style tag in the head of one page. | css-external
-External stylesheet | CSS in its own file. One file can style every page. | css-external
-onmouseover | Runs JavaScript when the pointer moves on to an element. | mouse-events
-onmouseout | Runs JavaScript when the pointer moves off an element. | mouse-events
+CSS | CSS is the language that controls how a web page looks. | css-intro
+Selector | A selector says which HTML elements a CSS rule will style. | css-intro
+Text properties | The CSS text properties are font-family, font-size, color and text-align. | css-properties
+background-color | The background-color property sets the colour behind an element. | css-properties
+Class | A class can style any number of elements. Its selector starts with a full stop. | css-selectors
+ID | An ID styles one element on a page. Its selector starts with a hash. | css-selectors
+Internal stylesheet | An internal stylesheet is CSS written in a style tag inside the head of a page. It only styles that page. | css-external
+External stylesheet | An external stylesheet is CSS saved in its own file. One file can style every page that links to it. | css-external
+onmouseover | onmouseover runs JavaScript when the pointer moves on to an element. | mouse-events
+onmouseout | onmouseout runs JavaScript when the pointer moves off an element. | mouse-events
 @wdd|Testing and evaluation
-Testing a website | Check that the pages match the design, the links work, the media display and the pages are consistent. | testing
-Fitness for purpose | The website meets all of its end-user and functional requirements. | evaluation
+Testing a website | A website is tested by checking that the pages match the design, the links work, the media displays and the pages are consistent. | testing
+Fitness for purpose | A website is fit for purpose if it meets all of its end-user and functional requirements. | evaluation
 `.trim().split('\n').forEach(l => { if (l[0] === '@') { const [t, h] = l.slice(1).split('|'); out.push({t, h, a: []}); } else { const [n, d, w] = l.split(' | '), g = out.at(-1); g.a.push({n, d, l: `${g.t}-${w}`}); } }); return out; })();
 
 document.head.append(el(`<style>
