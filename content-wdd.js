@@ -5546,7 +5546,7 @@ a[href="index.html" i] => The link opens "Page not found". Look at the ending of
 # Evaluating a website | evaluation | Is it fit for purpose?
 Testing asks "does it work?" **Evaluation** asks "does it do the job that people asked for?"
 ## Go back to the requirements
-A website is **fit for purpose** if it meets **all** of its end-user and functional requirements. Go back to the list from the analysis stage and check each one.
+The exam calls this **fitness for purpose**. A website is **fit for purpose** if it meets **all** of its end-user and functional requirements. Go back to the list from the analysis stage and check each one.
 :::sort Is the requirement met?
 Think about the Otter Bay page that you built.
 The page must show a photo of the loch = Met

@@ -1337,7 +1337,7 @@ print("Have a safe journey")
 :::
 | Part | What it is |
 | ~if~ | The word that starts a choice. |
-| ~temp < 4~ | The **condition**. It is a question with a true or false answer. |
+| ~temp < 4~ | The **condition**. It is a question with a true or false answer. This one has a single comparison, so it is a **simple condition**. |
 | ~:~ | The colon. It means "here is what to do". |
 | Four spaces | The **indent**. It shows which line belongs to the ~if~ |
 If the condition is true, Python runs the indented line. If it is false, Python skips it. The last line is not indented, so it always runs.
@@ -1765,7 +1765,7 @@ print("C")
 
 # AND, OR and NOT | logical-operators | Join conditions together
 One question is not always enough. "Is it Saturday **and** is it sunny?" is two questions with one answer.
-An ~if~ with a single condition is **simple selection**. When you join two or more, you have a **complex condition**. The joining words are called **logical operators**.
+An ~if~ with a single comparison uses a **simple condition**. When you join two or more, you have a **complex condition**. The joining words are called **logical operators**.
 ## And
 With ~and~, **both** sides have to be true.
 :::py
@@ -5471,9 +5471,9 @@ Exceptional: any value that should be rejected, such as 11, 19 or "abc" (1)
 
 # Types of error | errors | Tell syntax, execution and logic errors apart
 | Error | What happens | Example |
-| Syntax | The code breaks the rules of the language, so it will not run. | A missing colon or bracket |
-| Execution | The program starts, then crashes while running. | Dividing by zero |
-| Logic | The program runs, but gives the wrong answer. | Using ~+~ instead of ~-~ |
+| Syntax error | The code breaks the rules of the language, so it will not run. | A missing colon or bracket |
+| Execution error | The program starts, then crashes while running. | Dividing by zero |
+| Logic error | The program runs, but gives the wrong answer. | Using ~+~ instead of ~-~ |
 ## Find and fix all three
 Each program below has a different type of error. Run it first and see what happens. The message is a clue, not a telling-off.
 :::task py

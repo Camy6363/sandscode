@@ -199,7 +199,7 @@ There are five attribute types.
 | date | A day, such as 14/03/2026 |
 | time | A time of day, such as 09:30 |
 | Boolean | True or false |
-Only text has a **size**. It is the maximum number of characters.
+Only text has an **attribute size**. It is the maximum number of characters.
 :::sort Choose the type
 Which type suits each attribute?
 A pupil's surname = text
