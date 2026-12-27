@@ -3,6 +3,8 @@
 {
   const NEW = () => ({opt: 0, timed: false, used: 0, ans: {}, got: {}, stage: 'start'});
   const clock = s => `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`, LIMIT = 5400;
+  // The last fully marked paper: null, or {day, total, of, lost}. day counts days from 1 January 1970, lost lists lessons with the most marks lost first.
+  window.lastPaper = () => { const p = store.get('paper-last', null); return p && Number.isFinite(p.total) ? {day: p.day, total: p.total, of: 80, lost: (Array.isArray(p.lost) ? p.lost : []).filter(id => LESSONS.some(l => l.id === id))} : null; };
   window.SITPAPER = main => {
     let S = {...NEW(), ...store.get('paper', {})}, timer = 0; const save = () => store.set('paper', S), wrap = el('<div class="wrap pp"></div>'); main.append(wrap);
     const qs = () => PAPER.filter(q => q.s === 1 || q.s === S.opt), partsOf = () => qs().flatMap(q => q.b.filter(b => b.id));
@@ -40,8 +42,10 @@
       const total = () => {
         const d = all.filter(p => S.got[p.id] != null), t = d.reduce((n, p) => n + S.got[p.id], 0); bar.firstChild.textContent = `Marked ${d.length} of ${all.length}`; bar.lastChild.textContent = `${t} mark${t === 1 ? '' : 's'}`;
         if (d.length < all.length) { res.innerHTML = '<h2>Your result</h2><p>Give yourself a mark for every question to see your result here.</p>'; return; }
+        S.day ??= AGAIN.today(); save(); // the day it was first fully marked
         const lost = {}; all.forEach(p => { const n = p.m - S.got[p.id]; if (n) lost[p.l] = (lost[p.l] || 0) + n; });
         const L = Object.entries(lost).sort((a, b) => b[1] - a[1]), one = all.filter(p => +p.id.match(/\d+/)[0] < 14).reduce((n, p) => n + S.got[p.id], 0);
+        store.set('paper-last', {day: S.day, opt: S.opt, total: t, of: 80, lost: L.map(x => x[0])}); // kept when the paper is cleared
         res.innerHTML = `<h2>Your result</h2><p class="big">${t} out of 80</p><p>Section 1: ${one} out of 55. ${S.opt === 2 ? 'Databases' : 'Web'}: ${t - one} out of 25.</p>` + (L.length ? `<h3>Revise these next</h3><p>The lessons where you lost the most marks come first.</p><ul>${L.map(([id, n]) => `<li><a href="#${id}">${esc(LESSONS.find(l => l.id === id)?.title || id)}</a>, ${n} mark${n > 1 ? 's' : ''} lost</li>`).join('')}</ul>` : '<p>Full marks. Try an official past paper next.</p>');
       };
       wrap.append(bar, el('<div class="card"><p>Read the marking scheme under each answer, then choose the mark you earned. If your answer means the same thing, give yourself the mark.</p></div>'));

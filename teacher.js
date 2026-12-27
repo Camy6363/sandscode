@@ -4,9 +4,9 @@ let stopTeacher = null;
 function TEACHER(id) {
   const T = typeof VOICE === 'undefined' ? null : VOICE[id]; if (!T) return null;
   const clock = s => `${s / 60 | 0}:${String(s % 60 | 0).padStart(2, '0')}`;
-  const box = el(`<section class="tch" aria-label="Teacher explains"><div class="tch-top"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#4c5fe0"/><path d="M10 48c1-10 7-14 14-14s13 4 14 14z" fill="#fff"/><circle cx="24" cy="21" r="9" fill="#ffd9bd"/><path d="M13 27c-2-13 4-18 11-18s13 5 11 18c-2-1-3-4-3-8-5 0-10-1-12-4-1 4-3 5-4 6 0 3-1 5-3 6z" fill="#7a3b1d"/></svg><div><h2 class="tch-h">Watch and listen first</h2><p>${clock(T.dur)}, with captions</p></div></div>
+  const box = el(`<section class="tch small" aria-label="Teacher explains"><div class="tch-top"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#4c5fe0"/><path d="M10 48c1-10 7-14 14-14s13 4 14 14z" fill="#fff"/><circle cx="24" cy="21" r="9" fill="#ffd9bd"/><path d="M13 27c-2-13 4-18 11-18s13 5 11 18c-2-1-3-4-3-8-5 0-10-1-12-4-1 4-3 5-4 6 0 3-1 5-3 6z" fill="#7a3b1d"/></svg><div><h2 class="tch-h">Watch and listen first</h2><p>${clock(T.dur)}, AI voice, with captions</p></div><button class="btn tch-play" type="button">Play</button></div>
     <pre class="tch-code" aria-hidden="true"></pre><p class="tch-note" aria-hidden="true"></p><p class="tch-cap"></p>
-    <div class="tch-bar"><button class="btn tch-play" type="button">Play</button><input type="range" id="tch-pos" min="0" max="${T.dur}" step="0.1" value="0" aria-label="Position in the clip"><span class="tch-time">0:00</span><button class="btn alt tch-rate" type="button" aria-label="Speed: normal">1×</button></div>
+    <div class="tch-bar"><input type="range" id="tch-pos" min="0" max="${T.dur}" step="0.1" value="0" aria-label="Position in the clip"><span class="tch-time">0:00</span><button class="btn alt tch-rate" type="button" aria-label="Speed: normal">1×</button></div>
     <details><summary>Read the words instead</summary><p>${esc(T.words.map(w => w[0]).join(' '))}</p></details><p class="tch-ai">The voice is AI-made, using ElevenLabs.</p></section>`);
   const $ = s => box.querySelector(s), code = $('.tch-code'), cap = $('.tch-cap'), note = $('.tch-note'), pos = $('#tch-pos'), play = $('.tch-play'), rate = $('.tch-rate'), au = new Audio();
   au.preload = 'none'; let ready = null, frame = -1, line = -1, raf = 0, dead = false, url = '';
@@ -30,6 +30,7 @@ function TEACHER(id) {
   const tick = () => { show(au.currentTime); if (!au.paused && !dead) raf = requestAnimationFrame(tick); };
   const label = () => { play.textContent = !au.paused ? 'Pause' : au.ended ? 'Play again' : 'Play'; };
   play.onclick = async () => {
+    box.classList.remove('small'); // the card stays short until the first Play
     if (!au.paused) { au.pause(); return; }
     play.disabled = true; await load(); play.disabled = false; if (dead) return;
     if (+pos.value && Math.abs(au.currentTime - pos.value) > .3 && !au.ended) au.currentTime = +pos.value;

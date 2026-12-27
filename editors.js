@@ -2,11 +2,20 @@
 // Each editor is an element made by makeEditor(kind, starter, options).
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+// If the browser will not save, the value is kept until the page closes and a message says so.
 const store = {
-  get(k, d) { try { return JSON.parse(localStorage.getItem('sands-' + k)) ?? d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem('sands-' + k, JSON.stringify(v)); } catch {} },
-  del(k) { try { localStorage.removeItem('sands-' + k); } catch {} }
+  kept: {},
+  get(k, d) { try { return JSON.parse(this.kept[k] ?? localStorage.getItem('sands-' + k)) ?? d; } catch { return d; } },
+  set(k, v) { const s = JSON.stringify(v); try { localStorage.setItem('sands-' + k, s); delete this.kept[k]; return true; } catch { this.kept[k] = s; cannotSave(); return false; } },
+  del(k) { delete this.kept[k]; try { localStorage.removeItem('sands-' + k); } catch {} }
 };
+let warned = false;
+function cannotSave() {
+  if (warned) return; warned = true;
+  const b = el('<div class="nosave"><p role="status"></p><button class="btn" type="button">OK</button></div>'); document.body.append(b);
+  setTimeout(() => { b.firstChild.textContent = 'This browser cannot save your work. You can carry on, but your work will be gone when you close or reload this page. Copy anything you want to keep.'; }, 50);
+  b.lastChild.onclick = () => { b.remove(); document.getElementById('main').focus({preventScroll: true}); };
+}
 
 // ---------- highlighting ----------
 const RULES = {
@@ -37,7 +46,8 @@ const script = src => loaded[src] ??= new Promise((ok, no) => {
 // ---------- Python ----------
 let stopPy = null;
 const HINTS = [
-  [/SyntaxError|bad input|IndentationError|TokenError|EOF/i, 'This is a syntax error: Python could not understand the code, so nothing ran. Check brackets, quotation marks, colons and indentation on that line, and the line above it.'],
+  [/too big for this page/, 'This is an execution error. The program asked for more than this page can do. Use a smaller number.'],
+  [/SyntaxError|bad input|bad token|IndentationError|TokenError|EOF/i, 'This is a syntax error: Python could not understand the code, so nothing ran. Check brackets, quotation marks, colons and indentation on that line, and the line above it.'],
   [/NameError/, 'This is an execution error. Python does not know that name. Check the spelling and capital letters, and that the variable was given a value first.'],
   [/IndexError/, 'This is an execution error. The program asked for an array position that does not exist. Remember the first index is 0.'],
   [/ValueError/, 'This is an execution error. A value could not be converted, such as turning the text "ten" into an integer.'],
@@ -45,14 +55,33 @@ const HINTS = [
   [/ZeroDivisionError/, 'This is an execution error. The program tried to divide by zero.'],
   [/./, 'This is an execution error: the program started, then crashed while it was running.']
 ];
-async function runPython(code, {out, ask, stopped}) {
-  await script('lib/skulpt.min.js'); await script('lib/skulpt-stdlib.js');
+// A huge range() or power is one long step, so Stop could not end it. Refuse those with a message.
+function guardPython() {
+  if (Sk.guarded) return; Sk.guarded = true;
+  const P = Sk.builtin.range_.prototype, make = P.tp$new, bin = Sk.abstr.numberBinOp, inp = Sk.abstr.numberInplaceBinOp;
+  const no = m => { throw new Sk.builtin.OverflowError(m + ' is too big for this page'); };
+  P.tp$new = function (args, kw) {
+    const n = args.map(x => x instanceof Sk.builtin.int_ ? Number(x.v) : NaN), [a, b, c] = n.length > 1 ? [n[0], n[1], n[2] ?? 1] : [0, n[0], 1];
+    if ((b - a) / c > 1e6) no(`range(${n.join(', ')})`);
+    return make.call(this, args, kw);
+  };
+  const pow = (a, b, op) => { if (op === 'Pow' && a instanceof Sk.builtin.int_ && b instanceof Sk.builtin.int_ && Number(b.v) * Math.log10(Math.abs(Number(a.v))) > 5e4) no(`${a.v} ** ${b.v}`); };
+  Sk.abstr.numberBinOp = (a, b, op) => { pow(a, b, op); return bin(a, b, op); };
+  Sk.abstr.numberInplaceBinOp = (a, b, op) => { pow(a, b, op); return inp(a, b, op); };
+}
+let busy = Promise.resolve(); // Skulpt is shared, so each program waits until the one before it has fully stopped
+async function runPython(code, opts) {
+  const before = busy; let free; busy = new Promise(ok => { free = ok; });
+  try { await before; await runSkulpt(code, opts); } finally { free(); }
+}
+async function runSkulpt(code, {out, ask, stopped, begin}) {
+  const halt = () => { if (stopped()) throw new Error('STOPPED'); };
+  await script('lib/skulpt.min.js'); await script('lib/skulpt-stdlib.js'); begin?.(); halt(); guardPython();
   Sk.configure({
     output: out, inputfun: ask, inputfunTakesPrompt: true, __future__: Sk.python3,
     read: f => { if (Sk.builtinFiles?.files[f] === undefined) throw 'File not found: ' + f; return Sk.builtinFiles.files[f]; },
     yieldLimit: 80, execLimit: Number.POSITIVE_INFINITY, killableWhile: true, killableFor: true
   });
-  const halt = () => { if (stopped()) throw new Error('STOPPED'); };
   await Sk.misceval.asyncToPromise(() => Sk.importMainWithBody('<stdin>', false, code, true), {'*': halt});
 }
 // Looks at the line Python could not read, and the one above, for the usual slips.
@@ -63,11 +92,17 @@ function syntaxHint(code, msg) {
   for (const k of from) {
     const t = bare(L[k]).trimEnd(), o = (t.match(/[([]/g) || []).length, c = (t.match(/[)\]]/g) || []).length, w = `Look at line ${k + 1}: `;
     if (!t.trim()) continue;
-    if (/["']/.test(t.replace(/""/g, ''))) return w + 'a quotation mark is missing. Text needs one at each end.';
+    const left = t.replace(/""/g, ''), odd = /["']/.test(left);
+    if (/[“”„]/.test(left) || !odd && /[‘’]/.test(left)) return w + 'it has a curly quotation mark. Python needs straight ones. Delete it and type " instead.';
+    if (odd) return w + 'a quotation mark is missing. Text needs one at each end.';
     if (o > c) return w + 'a bracket is opened but never closed.';
     if (c > o) return w + 'there is one closing bracket too many.';
     if (/^\s*(If|Elif|Else|For|While|IF|ELIF|ELSE|FOR|WHILE)\b/.test(t)) return w + 'words such as if, else, for and while have no capital letters.';
     if (start.test(t) && !/:$/.test(t)) return w + `a line that starts with ${t.trim().match(/^\w+/)[0]} needs a colon at the end.`;
+    if (/^\s*print\b\s*[^\s(=]/.test(t)) return w + 'print needs brackets around what it displays.';
+    let deep = 0; // two values side by side inside brackets
+    const gap = [...t.replace(/\b(and|or|not|in|is|if|else|for|lambda)\b/g, '+')].map(ch => { if (/[)\]]/.test(ch)) deep--; const x = deep > 0 ? ch : ';'; if (/[([]/.test(ch)) deep++; return x; }).join('');
+    if (/(""|[\w)\]])\s+(""|\w)|""\w|[)\]]""|\w{2}""/.test(gap)) return w + 'something is missing between two values inside the brackets. Put a comma between them.';
     if (/^\s*(if|elif|while)\b/.test(t) && /[^=!<>]=[^=]/.test(t)) return w + 'use == to compare two values. A single = stores a value.';
     if (/^\s*else\b.*[^\s:].*:$/.test(t.replace(/^\s*else/, 'else').replace('else:', ''))) return w + 'else never has a condition. Use elif if you need one.';
   }
@@ -79,18 +114,20 @@ function syntaxHint(code, msg) {
 }
 const pyError = (e, code = '') => {
   const s = String(e?.toString?.() ?? e).replace(/^(ExternalError: )?Error: /, '').replace('<stdin>', 'your code');
-  const tip = /bad input|SyntaxError|Indentation|TokenError|EOF/i.test(s) ? syntaxHint(code, s) : '';
+  const tip = /bad input|bad token|SyntaxError|Indentation|TokenError|EOF/i.test(s) ? syntaxHint(code, s) : '';
   return {text: s, tip, hint: tip ? 'This is a syntax error, so nothing ran. ' + tip : HINTS.find(h => h[0].test(s))[1]};
 };
 
 // Runs code with fixed inputs, for checking tasks. Returns what was printed.
 async function pyWith(code, inputs) {
-  let text = '', q = [...inputs], end = Date.now() + 5000;
-  await runPython(code, {
+  let text = '', q = [...inputs], end = Infinity, ended = false;
+  stopPy?.(); const mine = stopPy = () => { ended = true; }; // only one program at a time, so a check and an editor never mix
+  try { await runPython(code, {
+    begin: () => { end = Date.now() + 5000; }, // the download does not count
     out: t => { text += t; },
     ask: () => { if (!q.length) throw new Error('Your program asked for more inputs than this task needs.'); return Promise.resolve(q.shift()); },
-    stopped: () => Date.now() > end
-  });
+    stopped: () => ended || Date.now() > end
+  }); } catch (e) { throw ended ? new Error('REPLACED') : e; } finally { if (stopPy === mine) stopPy = null; }
   return text;
 }
 
@@ -165,11 +202,14 @@ function makeEditor(kind, starter, {id, label} = {}) {
     <button class="btn run" type="button">${kind === 'web' ? 'Show page' : 'Run'}</button></div>
     <div class="code"><pre aria-hidden="true"></pre><textarea id="${id || 'ed' + n}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="${names[kind]} code editor. Press Escape then Tab to leave."></textarea></div></div>`);
   const ta = box.querySelector('textarea'), pre = box.querySelector('pre');
-  const out = el(kind === 'py' ? '<div class="out" role="log"></div>' : kind === 'sql' ? '<div class="res"><p>Press Run to see the answer table.</p></div>' : '<iframe class="view" title="Your web page" sandbox="allow-scripts"></iframe>');
-  box.append(out);
+  const fold = el('<p class="fold">Press <b>Show page</b> to see what this code makes.</p>');
+  const out = el(kind === 'py' ? '<div class="out" role="log"></div>' : kind === 'sql' ? '<div class="res"><p>Press Run to see the answer table.</p></div>' : '<iframe class="view" title="Your web page" sandbox="allow-scripts" hidden></iframe>');
+  box.append(out); if (kind === 'web') box.append(fold); // the page is never built until it is asked for
   const draw = () => { pre.innerHTML = paint(ta.value, kind) + '\n'; };
   ta.value = saved ?? starter; draw();
-  ta.addEventListener('input', () => { draw(); if (id) store.set('code-' + id, ta.value); });
+  const reset = box.querySelector('.reset'); let old = null; // the code that Reset took away
+  const keep = v => { old = v; reset.innerHTML = v === null ? 'Reset' : 'Undo<i>&nbsp;reset</i>'; if (v === null) reset.removeAttribute('aria-label'); else reset.setAttribute('aria-label', 'Undo reset'); };
+  ta.addEventListener('input', () => { draw(); keep(null); if (id) store.set('code-' + id, ta.value); });
   let free = false;
   ta.addEventListener('keydown', e => {
     if (e.key === 'Escape') { free = true; return; }
@@ -181,9 +221,10 @@ function makeEditor(kind, starter, {id, label} = {}) {
     else if (e.key === 'Backspace' && kind === 'py' && s === ta.selectionEnd && line && /^( {4})+$/.test(line)) { e.preventDefault(); ta.setRangeText('', s - 4, s, 'end'); ta.dispatchEvent(new Event('input')); }
     if (e.key !== 'Tab') free = false;
   });
-  let db;
+  let db, runs = 0; const b = box.querySelector('.run'), st = box.querySelector('.stop');
+  const idle = () => { if (st.contains(document.activeElement)) b.focus({preventScroll: true}); st.hidden = true; out.querySelectorAll('.ask').forEach(i => i.remove()); };
   async function run() {
-    if (kind === 'web') { out.srcdoc = webDoc(ta.value); return; }
+    if (kind === 'web') { fold.hidden = true; out.hidden = false; out.srcdoc = webDoc(ta.value); return; }
     if (kind === 'sql') {
       out.innerHTML = '<p>Running…</p>';
       try { db ??= await editorDB(box); out.innerHTML = sqlRun(db, ta.value); }
@@ -191,10 +232,10 @@ function makeEditor(kind, starter, {id, label} = {}) {
       return;
     }
     stopPy?.();
-    let dead = false, drop = null; const b = box.querySelector('.run'), st = box.querySelector('.stop');
+    let dead = false, drop = null, asked = false; const turn = ++runs; // Run again starts afresh, and the old run must leave this one alone
     stopPy = () => { dead = true; drop?.(new Error('STOPPED')); };
     st.onclick = () => stopPy?.(); const mine = stopPy;
-    out.textContent = window.Sk ? '' : 'Starting Python…'; b.disabled = true; st.hidden = false;
+    out.textContent = window.Sk ? '' : 'Starting Python…'; st.hidden = false;
     let first = !window.Sk;
     const clear = () => { if (first) { out.textContent = ''; first = false; } };
     let chars = 0;
@@ -203,23 +244,29 @@ function makeEditor(kind, starter, {id, label} = {}) {
         out: t => { if (dead) return; clear(); chars += t.length; if (chars > 40000) { dead = true; return; } out.append(t); out.scrollTop = 1e9; },
         ask: p => new Promise((ok, no) => {
           clear(); drop = no; out.append(p || '');
-          const i = el('<input aria-label="Type your answer and press Enter" autocomplete="off">'); out.append(i); i.focus({preventScroll: true});
-          i.onkeydown = e => { if (e.key === 'Enter') { const v = i.value; i.replaceWith(v + '\n'); drop = null; ok(v); } };
+          const a = el('<span class="ask"><input aria-label="Type your answer, then press Enter" placeholder="Type here" autocomplete="off" autocapitalize="off"><button class="btn" type="button">Enter</button></span>'), i = a.firstChild;
+          out.append(a); out.scrollTop = 1e9; i.focus({preventScroll: true}); asked = true;
+          const send = () => { const v = i.value; a.replaceWith(v + '\n'); drop = null; ok(v); };
+          a.lastChild.onclick = send; i.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send(); } };
         }),
         stopped: () => dead
       });
-      clear(); if (!out.textContent) out.innerHTML = '<span class="hint">The program ran but did not display anything.</span>';
+      if (turn !== runs) return; clear(); if (!out.textContent) out.innerHTML = '<span class="hint">The program ran but did not display anything.</span>';
     } catch (e) {
-      clear(); out.querySelectorAll('input').forEach(i => i.remove());
+      if (turn !== runs) return; clear(); idle();
       if (dead) out.append(el(`<span class="hint">${chars > 40000 ? 'Stopped: this program printed too much. Is there a loop that never ends?' : 'Program stopped.'}</span>`));
       else { const p = pyError(e, ta.value); out.append(el(`<span class="err">${esc(p.text)}</span>`), el(`<span class="hint">${esc(p.hint)}</span>`)); }
     }
-    b.disabled = false; st.hidden = true; if (stopPy === mine) stopPy = null;
+    idle(); if (stopPy === mine) stopPy = null; if (asked && document.activeElement === document.body && box.isConnected) b.focus({preventScroll: true});
   }
-  box.querySelector('.run').onclick = run;
-  box.querySelector('.reset').onclick = () => { stopPy?.(); ta.value = starter; draw(); if (db) freeDB(db); db = null; if (id) store.del('code-' + id); if (kind === 'web') run(); else if (kind === 'py') out.textContent = ''; else out.innerHTML = '<p>The database is back to how it started.</p>'; };
-  if (kind === 'web') run();
-  box.code = () => ta.value; box.set = v => { ta.value = v; ta.dispatchEvent(new Event('input')); if (kind === 'web') run(); };
+  b.onclick = run;
+  reset.onclick = () => {
+    if (old !== null) { const v = old; ta.value = v; ta.dispatchEvent(new Event('input')); return; }
+    if (kind === 'py') { stopPy?.(); runs++; idle(); }
+    keep(ta.value === starter ? null : ta.value); ta.value = starter; draw(); if (db) freeDB(db); db = null; if (id) store.del('code-' + id);
+    if (kind === 'web') { out.hidden = true; out.removeAttribute('srcdoc'); fold.hidden = false; } else if (kind === 'py') out.textContent = ''; else out.innerHTML = '<p>The database is back to how it started.</p>';
+  };
+  box.code = () => ta.value; box.set = v => { ta.value = v; ta.dispatchEvent(new Event('input')); };
   return box;
 }
 
@@ -251,7 +298,10 @@ async function checkTask(kind, code, solution, tests) {
       const inputs = i === '-' ? [] : i.split(';').map(x => x.trim());
       let got;
       try { got = await pyWith(code, inputs); }
-      catch (e) { const s = String(e); return {ok: false, msg: /STOPPED/.test(s) ? 'Your program never finished. Check that your loop can end.' : 'Your program stopped with an error' + (inputs.length ? ` when the input was ${inputs.join(', ')}` : '') + `: ${pyError(e, code).text} ${pyError(e, code).tip}`}; }
+      catch (e) {
+        const s = String(e), p = pyError(e, code), syn = p.hint.startsWith('This is a syntax');
+        return {ok: false, msg: /REPLACED/.test(s) ? 'The check stopped because another program was started. Press Check my answer again.' : /STOPPED/.test(s) ? 'Your program never finished. Check that your loop can end.' : /more inputs than/.test(s) ? 'Your program asked for more inputs than this task needs.' : /Could not load/.test(s) ? p.text : (syn ? 'Your program could not run' : 'Your program stopped with an error' + (inputs.length ? ` when the input was ${inputs.join(', ')}` : '')) + `: ${p.text}. ${p.hint}`};
+      }
       for (const w of want.split('&&').map(x => x.trim())) {
         const not = w.startsWith('!'), f = flat(not ? w.slice(1) : w);
         const has = /^[\d.]+$/.test(f) ? new RegExp('(^|[^\\d.])' + f.replace(/\./g, '\\.') + (f.includes('.') ? '' : '(?:\\.0+)?') + '(?![\\d]|\\.\\d)').test(flat(got)) : flat(got).includes(f);

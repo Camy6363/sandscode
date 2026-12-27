@@ -106,7 +106,7 @@ Entity-relationship diagram | An entity-relationship diagram shows the entities,
 One-to-many relationship | In a one-to-many relationship, one record in the first table links to many records in the second table. | erd
 Primary key | A primary key is a field with a unique value for every record, so that each record can be identified. | erd
 Foreign key | A foreign key is a field that holds the primary key of another table. It links the two tables. | erd
-Data dictionary | A data dictionary is a table that describes every attribute, with details such as its type, size, keys and validation. | data-dictionary
+Data dictionary | A data dictionary is a table that describes every attribute, with details such as its key, type, size, whether it is required, and validation. | data-dictionary
 Attribute types | The attribute types are text, number, date, time and Boolean. | data-dictionary
 Attribute size | The attribute size is the maximum number of characters that a text attribute can hold. | data-dictionary
 Presence check | A presence check makes sure that a field is not left empty. | data-dictionary
@@ -117,7 +117,7 @@ Query design | A query design is a plan for a query. It lists the fields, tables
 @ddd|Implementation
 Referential integrity | Referential integrity means that every foreign key must match a primary key that exists in the other table. | joins
 SELECT | SELECT displays chosen fields from one or more tables. | select
-WHERE | WHERE is used to display or change only the records that meet a condition. | where
+WHERE | WHERE chooses which records a command works on. Only the records that meet the condition are displayed, changed or deleted. | where
 ORDER BY | ORDER BY sorts the results of a query. ASC sorts from smallest to largest, or A to Z. DESC does the opposite. | order-by
 Equi-join | An equi-join joins two tables where the foreign key in one is equal to the primary key in the other. | joins
 INSERT | INSERT adds a new record to a table. | insert
@@ -141,8 +141,8 @@ Copyright, Designs and Patents Act 1988 | The Copyright, Designs and Patents Act
 WAV | WAV is an uncompressed sound format. The quality is high but the files are large. | file-formats
 MP3 | MP3 is a compressed sound format. The files are smaller but some quality is lost. | file-formats
 JPEG | JPEG is a compressed image format that can show millions of colours, so it suits photos. It loses some quality and does not allow transparency. | file-formats
-GIF | GIF is an image format with up to 256 colours. It allows animation and transparency. | file-formats
-PNG | PNG is an image format that is compressed without losing quality. It allows transparency but not animation. | file-formats
+GIF | GIF is a compressed image format with up to 256 colours. It allows animation and transparency. | file-formats
+PNG | PNG is an image format that is compressed without losing quality. It can show millions of colours. It allows transparency but not animation. | file-formats
 Resolution | Resolution is the number of pixels in an image. A higher resolution gives better quality but a larger file. | file-size
 Colour depth | Colour depth is the number of bits used to store the colour of each pixel. A higher colour depth gives more colours but a larger file. | file-size
 Sampling rate | Sampling rate is the number of times that a sound is measured each second. A higher sampling rate gives better quality but a larger file. | file-size
@@ -155,7 +155,7 @@ Anchor and hyperlink | The a tag, called an anchor, makes a hyperlink. Its href 
 Relative addressing | A relative address is a path to a file within the same website, such as trails.html. | links
 Absolute addressing | An absolute address is the full address of a page or file, such as https://www.example.com. | links
 img | The img tag displays an image. Its src says which file to use. | media
-audio and video | The audio tag plays sound on a page. The video tag plays film. | audio-video
+audio and video | The audio tag plays sound on a page. The video tag plays video. | audio-video
 ol, ul and li | The ol tag makes an ordered list and the ul tag makes an unordered list. Each item goes in an li tag. | lists
 @wdd|CSS and JavaScript
 CSS | CSS is the language that controls how a web page looks. | css-intro
@@ -175,12 +175,12 @@ Fitness for purpose | A website is fit for purpose if it meets all of its end-us
 
 document.head.append(el(`<style>
 .ck-bar{display:grid;gap:14px;margin-bottom:18px}.ck-bar p{margin:0}.ck-m{display:flex;height:12px;border-radius:12px;overflow:hidden;background:var(--panel)}.ck-m i{display:block;transition:width .3s}
-.ck h2{margin:30px 0 10px}.ck ul{list-style:none;padding:0;margin:0;max-width:none}.ck li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding:16px 4px;border-top:1px solid var(--line);margin:0;max-width:none}.ck li:first-child{border:0}.ck li>div:first-child b{font-size:18px}.ck li p{margin:2px 0 0}.ck li a{display:inline-flex;align-items:center;min-height:44px}
+.ck h2{margin:0;font-size:inherit;border-top:1px solid var(--line)}.ck h2:first-child{border:0}.ck-h{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;min-height:60px;padding:10px 4px;border:0;background:none;color:inherit;font:inherit;font-weight:600;font-size:19px;line-height:1.3;text-align:left;cursor:pointer}.ck-h:hover{color:var(--link)}.ck-h small{font-weight:400;font-size:15px;color:var(--soft)}.ck-h .ic{width:20px;height:20px;transition:transform .16s}.ck-h[aria-expanded=true] .ic{transform:rotate(90deg)}.ck-all{margin:0 0 6px;border:0;background:none;padding:0 4px;min-height:44px;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}.ck ul{list-style:none;padding:0;margin:0;max-width:none}.ck li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding:16px 4px;border-top:1px solid var(--line);margin:0;max-width:none}.ck li:first-child{border:0}.ck li>div:first-child>b{display:block;font-size:18px}.ck li p{margin:2px 0 0}.ck li a{display:inline-flex;align-items:center;min-height:44px}
 .ck-r{display:flex;gap:6px}.ck-r button{min-height:44px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:none;color:inherit;font:inherit;font-size:15px;cursor:pointer}.ck-r button[aria-pressed=true]{color:#fff;font-weight:500}.ck-r .r1[aria-pressed=true]{background:#b23a3a;border-color:#b23a3a}.ck-r .r2[aria-pressed=true]{background:#a35a12;border-color:#a35a12}.ck-r .r3[aria-pressed=true]{background:#23794a;border-color:#23794a}
 .ck-ex{grid-column:1/-1;display:none;gap:14px;background:var(--panel);border-radius:18px;padding:18px 20px;min-width:0}.ck li.eg .ck-ex{display:grid}.ck-ex p{margin:0!important}.ck-ex pre{margin:6px 0 0;padding:14px 16px;border-radius:12px;background:#141a45;color:#eef0ff;overflow-x:auto;font-size:15px}.ck-ex pre code{padding:0;margin:0;background:none;color:inherit;font-size:inherit}.ck-code{min-width:0}.ck-code small{font-weight:500;font-size:15px}.ck-ex table{margin:0}
 .ck .egb{border:0;background:none;padding:0;margin-right:22px;min-height:44px;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}@media(min-width:900px){.ck-ex:has(.ck-code+.ck-code){grid-template-columns:repeat(2,minmax(0,1fr))}.ck-ex:has(.ck-code+.ck-code)>:not(.ck-code){grid-column:1/-1}}
-.ck.hide li:not(.open) .def,.ck.hide li:not(.open) .egb,.ck.hide li:not(.open) .ck-ex{display:none}.ck .peek{display:none}.ck.hide .peek{display:inline-flex;align-items:center;min-height:44px;border:0;background:none;padding:0 16px 0 0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}.ck.hide li.open .peek{display:none}
-@media(max-width:760px){.ck li{grid-template-columns:minmax(0,1fr)}.ck-r button{flex:1;padding:0 6px}}
+.ck.hide li:not(.open) .def,.ck.hide li:not(.open) .egb,.ck.hide li:not(.open) .ck-ex{display:none}.ck .peek{display:none}.ck.hide .peek{display:inline-flex;align-items:center;min-height:44px;border:0;background:none;padding:0;margin-right:22px;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}
+@media(max-width:560px){.ck-h{grid-template-columns:20px minmax(0,1fr);font-size:18px}.ck-h small{grid-column:2}}@media(max-width:760px){.ck li{grid-template-columns:minmax(0,1fr)}.ck-r button{flex:1;padding:0 6px}}
 </style>`));
 // The "Take a note" box near the end of each lesson. It uses the definitions above, so there is one place to edit them.
 document.head.append(el(`<style>
@@ -195,22 +195,25 @@ function takeNote(id) {
   return box;
 }
 function checklist() {
-  const S = {area: 'all', only: false, hide: false, marks: {}, ...store.get('check', {})}, save = () => store.set('check', S), key = (g, x) => `${g.t}:${x.n}:${g.h}`;
+  const S = {area: 'all', only: false, hide: false, marks: {}, open: {}, ...store.get('check', {})}, save = () => store.set('check', S), key = (g, x) => `${g.t}:${x.n}:${g.h}`;
   main.innerHTML = banner({i: 'exam', h: 'Course checklist', p: 'Every term in the course, with a definition to learn and an example.', back: ['papers', 'Exam and past papers']});
   const w = el('<div class="wrap"></div>'); main.append(w);
   const names = {all: 'All', sdd: 'Software', cs: 'Systems', ddd: 'Databases', wdd: 'Web'};
   const bar = el(`<div class="card ck-bar"><p>Mark how well you know each one. Everyone does Software and Systems. You also do Databases <b>or</b> Web.</p><div class="row" role="group" aria-label="Show">${Object.entries(names).map(([k, n]) => `<button class="chip" type="button" data-a="${k}">${n}</button>`).join('')}</div><div class="row"><button class="chip" type="button" data-s="hide">Hide definitions</button><button class="chip" type="button" data-s="only">Only what I need to learn</button></div><div class="ck-m" aria-hidden="true"><i style="background:#23794a"></i><i style="background:#e07b39"></i><i style="background:#c94b4b"></i></div><p role="status"></p></div>`), list = el('<div class="card ck"></div>'); w.append(bar, list);
   const shown = () => CHECKLIST.filter(g => S.area === 'all' || g.t === S.area);
+  const id = g => `${g.t}:${g.h}`, known = g => `${g.a.filter(x => S.marks[key(g, x)] === 3).length} of ${g.a.length} known`;
+  const openAll = on => { for (const g of shown()) if (on) S.open[id(g)] = 1; else delete S.open[id(g)]; };
   function count() { const all = shown().flatMap(g => g.a.map(x => S.marks[key(g, x)] || 0)), n = v => all.filter(x => x === v).length; [3, 2, 1].forEach((v, i) => bar.querySelectorAll('.ck-m i')[i].style.width = `${n(v) / all.length * 100}%`); bar.querySelector('[role=status]').innerHTML = `You know <b>${n(3)}</b> of ${all.length} terms.`; }
   function draw() {
     bar.querySelectorAll('[data-a]').forEach(b => { const on = b.dataset.a === S.area; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     bar.querySelectorAll('[data-s]').forEach(b => { const on = S[b.dataset.s]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    list.classList.toggle('hide', S.hide); list.replaceChildren(); let last = '';
+    list.classList.toggle('hide', S.hide); list.replaceChildren(); let last = ''; const all = () => shown().every(g => S.open[id(g)]), ab = el('<button class="ck-all" type="button"></button>'), label = () => ab.textContent = `${all() ? 'Close' : 'Open'} all sections`; label(); list.append(ab); ab.onclick = () => { openAll(!all()); save(); draw(); list.querySelector('.ck-all').focus(); };
     for (const g of shown()) { const a = g.a.filter(x => !S.only || S.marks[key(g, x)] !== 3); if (!a.length) continue;
-      list.append(el(`<h2${last ? '' : ' style="margin-top:0"'}>${S.area === 'all' ? names[g.t] + ': ' + (/^[A-Z][a-z]/.test(g.h) ? g.h[0].toLowerCase() + g.h.slice(1) : g.h) : g.h}</h2>`)); last = g.t; const u = el('<ul></ul>'); list.append(u);
-      for (const x of a) { const k = key(g, x), ex = typeof EXAMPLES === 'undefined' ? '' : EXAMPLES[`${g.t}|${x.n}|${g.h}`] || EXAMPLES[`${g.t}|${x.n}`], li = el(`<li><div><b>${esc(x.n)}</b><p class="def">${esc(x.d)}</p><button class="peek" type="button">Show definition</button>${ex ? '<button class="egb" type="button" aria-expanded="false">Show example</button>' : ''}<a href="#${x.l}">Open the lesson</a></div><div class="ck-r" role="group" aria-label="${esc(x.n)}"><button class="r1" type="button">Not yet</button><button class="r2" type="button">Nearly</button><button class="r3" type="button">Know it</button></div>${ex ? `<div class="ck-ex">${exampleHTML(ex)}</div>` : ''}</li>`), B = [...li.querySelectorAll('.ck-r button')], mark = () => B.forEach((b, i) => b.setAttribute('aria-pressed', S.marks[k] === i + 1)); mark();
-        B.forEach((b, i) => b.onclick = () => { if (S.marks[k] === i + 1) delete S.marks[k]; else S.marks[k] = i + 1; save(); mark(); count(); }); const eb = li.querySelector('.egb'); if (eb) eb.onclick = () => { const on = li.classList.toggle('eg'); eb.textContent = on ? 'Hide example' : 'Show example'; eb.setAttribute('aria-expanded', on); }; li.querySelector('.peek').onclick = () => li.classList.add('open'); u.append(li); } }
+      const nm = `${S.area === 'all' ? names[g.t] + ': ' + (/^[A-Z][a-z]/.test(g.h) ? g.h[0].toLowerCase() + g.h.slice(1) : g.h) : g.h}`, h = el(`<h2><button class="ck-h" type="button" aria-expanded="${!!S.open[id(g)]}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>${nm}</span><small>${known(g)}</small></button></h2>`), hb = h.firstChild, u = el('<ul></ul>'); last = g.t; u.hidden = !S.open[id(g)]; list.append(h, u);
+      hb.onclick = () => { const on = u.hidden; u.hidden = !on; hb.setAttribute('aria-expanded', on); if (on) S.open[id(g)] = 1; else delete S.open[id(g)]; save(); label(); };
+      for (const x of a) { const k = key(g, x), ex = typeof EXAMPLES === 'undefined' ? '' : EXAMPLES[`${g.t}|${x.n}|${g.h}`] || EXAMPLES[`${g.t}|${x.n}`], li = el(`<li><div><b>${esc(x.n)}</b><p class="def">${esc(x.d)}</p><button class="peek" type="button" aria-expanded="false">Show definition</button>${ex ? '<button class="egb" type="button" aria-expanded="false">Show example</button>' : ''}<a href="#${x.l}" aria-label="Open the lesson: ${esc(x.n)}">Open the lesson</a></div><div class="ck-r" role="group" aria-label="${esc(x.n)}"><button class="r1" type="button">Not yet</button><button class="r2" type="button">Nearly</button><button class="r3" type="button">Know it</button></div>${ex ? `<div class="ck-ex">${exampleHTML(ex)}</div>` : ''}</li>`), B = [...li.querySelectorAll('.ck-r button')], mark = () => B.forEach((b, i) => b.setAttribute('aria-pressed', S.marks[k] === i + 1)); mark();
+        B.forEach((b, i) => b.onclick = () => { if (S.marks[k] === i + 1) delete S.marks[k]; else S.marks[k] = i + 1; save(); mark(); count(); hb.lastChild.textContent = known(g); }); const eb = li.querySelector('.egb'); if (eb) eb.onclick = () => { const on = li.classList.toggle('eg'); eb.textContent = on ? 'Hide example' : 'Show example'; eb.setAttribute('aria-expanded', on); }; const pk = li.querySelector('.peek'); pk.onclick = () => { const on = li.classList.toggle('open'); pk.textContent = on ? 'Hide definition' : 'Show definition'; pk.setAttribute('aria-expanded', on); }; u.append(li); } }
     if (!last) list.append(el('<p>You know every term here. Pick another area, or try the <a href="#practice-paper">practice paper</a>.</p>')); count();
   }
-  bar.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { S.area = b.dataset.a; save(); draw(); }); bar.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { S[b.dataset.s] = !S[b.dataset.s]; save(); draw(); }); draw();
+  bar.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { S.area = b.dataset.a; if (S.area !== 'all') openAll(true); save(); draw(); }); bar.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { if (S[b.dataset.s] = !S[b.dataset.s]) openAll(true); save(); draw(); }); draw();
 }

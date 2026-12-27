@@ -228,14 +228,15 @@ A title must be Mr, Mrs, Ms, Miss or Mx = Restricted choice
 :::
 ## Put it together
 Here is part of the data dictionary for the Dog entity. PK means primary key and FK means foreign key.
-| Attribute | Key | Type | Size | Validation |
-| dogID | PK | number | | presence check |
-| name | | text | 20 | presence check |
-| size | | text | 6 | restricted choice: Small, Medium, Large |
-| age | | number | | range: 0 to 20 |
-| goodWithKids | | Boolean | | |
-| arrived | | date | | presence check |
-| centreID | FK | text | 2 | must exist in the Centre table |
+| Attribute | Key | Type | Size | Required | Validation |
+| dogID | PK | number | | Yes | |
+| name | | text | 20 | Yes | |
+| size | | text | 6 | No | restricted choice: Small, Medium, Large |
+| age | | number | | No | range: 0 to 20 |
+| goodWithKids | | Boolean | | No | |
+| arrived | | date | | No | |
+| centreID | FK | text | 2 | Yes | must exist in the Centre table |
+**Required** is the presence check. "Yes" means that the field cannot be left empty. If a data dictionary has no Required column, write "presence check" under Validation, as you will do next.
 ## Now do one yourself
 :::w build-dictionary
 :::

@@ -5,8 +5,8 @@
   const A = s => s.trim().split('\n').map(l => { const [p, n, why] = l.split('|').map(x => x.trim()), [m, ...o] = n.split(';').map(x => x.trim()); return {p: +p, n: m, o, why}; });
   const bits = n => n.toString(2).split('1').length - 1, whole = s => /^\d{1,3}$/.test(s) ? +s : NaN;
   const PROMPTS = [
-    {t: 'core', q: 'Name a data type used in programs.', l: 'sdd-data-types', near: {array: 'An array is a data structure. We need a data type.'}, a: A(`20 | integer ; int ; whole number | A whole number, such as 7
-      20 | string ; str ; text | A list of characters, such as "Oban"
+    {t: 'core', q: 'Name a data type used in programs.', l: 'sdd-data-types', near: {array: 'An array is a data structure. We need a data type.', text: 'That is the word in databases. What do programs call it?', 'whole number': 'What is the proper name for a whole number?', number: 'Which kind of number? There are two.', decimal: 'What is the proper name for a number with a decimal point?'}, a: A(`20 | integer ; int | A whole number, such as 7
+      20 | string ; str | A list of characters, such as "Oban"
       50 | Boolean ; bool | True or false
       70 | real ; float ; real number ; floating point | A number with a decimal point
       100 | character ; char | One single letter, digit or symbol`)},
@@ -38,6 +38,8 @@
       60 | range | Gives a loop its values
       80 | round | Rounds to a number of decimal places
       100 | randint ; random.randint ; random | Gives a random integer
+      60 | type | Tells you the data type of a value
+      60 | bool | Makes a Boolean. Beyond National 5
       50 | sum | Adds up a list. Beyond National 5
       50 | max | Finds the largest. Beyond National 5
       50 | min | Finds the smallest. Beyond National 5`)},
@@ -54,6 +56,7 @@
       45 | input ; output ; input or output ; input/output | A slanted box
       45 | process ; action ; calculation | A rectangle
       85 | predefined function ; subroutine ; function ; sub program ; predefined process | A rectangle with double sides
+      90 | connector ; on page connector | A small circle
       100 | initialisation ; initialization ; initialise ; setup | A hexagon`)},
     {t: 'core', q: 'Name a way of designing a program or its screens before you code.', l: 'sdd-pseudocode', a: A(`25 | flowchart ; flow chart ; flow diagram | Shapes joined by arrows
       45 | pseudocode ; pseudo code ; psuedocode | Steps in plain, code-like English
@@ -95,6 +98,9 @@
       50 | x co-ordinate ; x ; x coordinate ; coordinates ; co-ordinates ; x and y coordinates ; x and y co-ordinates | How far across it starts
       50 | y co-ordinate ; y ; y coordinate | How far down it starts
       75 | line colour ; line color ; outline colour ; border colour ; stroke colour | The colour of the edge
+      70 | centre co-ordinates ; centre x ; centre y ; centre x co-ordinate ; centre y co-ordinate ; centre x coordinate ; centre y coordinate ; centre | Used for an ellipse
+      80 | start and end co-ordinates ; start x ; start y ; end x ; end y ; start x co-ordinate ; start y co-ordinate ; end x co-ordinate ; end y co-ordinate ; start x coordinate ; start y coordinate ; end x coordinate ; end y coordinate ; start point ; end point | Used for a line
+      90 | co-ordinates of each corner ; coordinates of each corner ; corners ; points | Used for a polygon
       100 | radius ; x radius ; y radius ; radius x ; radius y | Used for an ellipse`)},
     {t: 'core', q: 'Name a shape or object that you can store in a vector graphic.', l: 'cs-vectors', near: {square: 'A square is stored as a different, more general shape.', circle: 'A circle is stored as a different, more general shape.', triangle: 'A triangle is stored as a different, more general shape.', oval: 'What is the proper name for an oval?'}, a: A(`20 | rectangle | Stored with x, y, width and height
       50 | line | Stored with its start and end points
@@ -192,8 +198,8 @@
     {t: 'wdd', q: 'Name something that copyright law protects.', l: 'wdd-copyright', a: A(`25 | audio ; music ; songs ; sound ; a song | Any recording
       30 | graphics ; images ; photos ; pictures ; image ; photo ; a photo ; art ; artwork ; drawings ; logos | Including photos you find online
       45 | video ; films ; movies ; film ; a film ; tv shows | Including clips from TV
-      80 | text ; books ; writing ; articles ; words ; a book ; stories ; poems | Even one paragraph
-      100 | software ; code ; games ; programs ; video games ; apps | Programs belong to someone too`)},
+      100 | text ; books ; writing ; articles ; words ; a book ; stories ; poems | Even one paragraph
+      55 | software ; code ; games ; programs ; video games ; apps | Programs belong to someone too, but that is beyond National 5`)},
     {t: 'wdd', q: 'Name an attribute that goes inside an HTML tag.', l: 'wdd-links', a: A(`25 | src | The file to show or play
       30 | href | Where a link goes
       45 | width | How wide an image is
@@ -213,11 +219,12 @@
   const HILLS = [[0, 'the car park'], [251, "Arthur's Seat"], [418, 'Dumyat'], [610, 'a windy ridge'], [874, 'Goatfell'], [974, 'Ben Lomond'], [1083, 'Schiehallion'], [1245, 'Cairn Gorm'], [1345, 'Ben Nevis']], TOP = 1345, N = 7, SECS = 30;
   const metres = p => Math.round(p / (N * 100) * TOP), reached = m => HILLS.filter(h => m >= h[0]).at(-1)[1], num = n => n.toLocaleString('en-GB');
   // the day number uses the player's own calendar date, so the climb changes at midnight
-  const today = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }, START = 20813;
+  // (a device clock set too early gets climb number 1)
+  const START = 20813, today = () => { const d = new Date(); return Math.max(START, Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5)); };
   const mixed = (a, seed) => { a = [...a]; let s = seed * 7919 + 13; for (let i = a.length - 1; i > 0; i--) { s = (s * 1103515245 + 12345) % 2147483648; const j = Math.floor(s / 2147483648 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   // work through a shuffled pack before any prompt repeats
   const deal = (pack, n, day) => Array.from({length: n}, (_, k) => { const i = day * n + k, r = Math.floor(i / pack.length); return mixed(pack, r + 1)[i % pack.length]; }).filter((x, i, a) => a.indexOf(x) === i);
-  function daily(day, opt) { const c = PROMPTS.filter(p => p.t === 'core'), o = PROMPTS.filter(p => p.t === opt), d = day - START, x = deal(c, 5, Math.max(0, d)), y = deal(o, 2, Math.max(0, d)); for (const p of c) if (x.length < 5 && !x.includes(p)) x.push(p); for (const p of o) if (y.length < 2 && !y.includes(p)) y.push(p); return mixed([...x, ...y], d + 99); }
+  function daily(day, opt) { const c = PROMPTS.filter(p => p.t === 'core'), o = PROMPTS.filter(p => p.t === opt), d = Math.max(0, day - START), x = deal(c, 5, d), y = deal(o, 2, d); for (const p of c) if (x.length < 5 && !x.includes(p)) x.push(p); for (const p of o) if (y.length < 2 && !y.includes(p)) y.push(p); return mixed([...x, ...y], d + 99); }
   const tidy = s => s.toLowerCase().trim().replace(/[“”"'’`]/g, '').replace(/[.!?]+$/, '').replace(/\s+/g, ' ');
   function apart(a, b) { const d = Array.from({length: a.length + 1}, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return d[a.length][b.length]; }
   function check(P, raw) {
@@ -232,9 +239,9 @@
 
   document.head.append(el(`<style>
 .ra{max-width:860px;margin:auto}.ra .card{margin:0 0 16px}.ra .tag{display:inline-block;padding:4px 14px;border-radius:20px;background:var(--panel);color:var(--link);font-weight:500;font-size:15px}
-.ra-hill{display:block;width:100%;height:auto;border-radius:22px;margin:0 0 16px;background:linear-gradient(#141a56,#4b46b0 60%,#a678d8)}.ra-hill text{font:500 15px Lexend,sans-serif;fill:#fff}
+.ra-hill{display:block;width:100%;height:auto;border-radius:22px;margin:0 0 16px;background:linear-gradient(#141a56,#4b46b0 60%,#a678d8)}.ra-hill text{font:500 15px Lexend,sans-serif;fill:#fff}@media(max-width:600px){.ra-hill text{font-size:32px}}
 .ra-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-weight:500;margin-bottom:10px}.ra-time{height:8px;border-radius:8px;background:var(--panel);overflow:hidden;margin-bottom:18px}.ra-time i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:left}.ra-time i.low{background:var(--orange)}
-.ra h2.ra-q{font-size:clamp(22px,3.4vw,30px);margin:0 0 18px;line-height:1.3}.ra-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.ra-in input{height:56px;border:2px solid var(--line);border-radius:16px;background:var(--bg);padding:0 18px;font-size:20px;width:100%}.ra-in input:focus{border-color:var(--blue)}.ra-in .btn{min-width:110px;font-size:17px}
+.ra h2.ra-q{font-size:clamp(22px,3.4vw,30px);margin:0 0 18px;line-height:1.3}.ra-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.ra-in input{height:56px;border:2px solid var(--box);border-radius:16px;background:var(--bg);padding:0 18px;font-size:20px;width:100%}.ra-in input:focus{border-color:var(--blue)}.ra-in .btn{min-width:110px;font-size:17px}
 .ra .fb{min-height:28px}.ra-got{font-size:clamp(28px,5vw,42px);font-weight:700;line-height:1.15;margin:4px 0;overflow-wrap:anywhere}.ra-list{list-style:none;padding:0;margin:14px 0 0}.ra-list li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;padding:10px 12px;border-top:1px solid var(--line);max-width:none;margin:0;align-items:baseline}.ra-list li.me{background:var(--panel);border-radius:12px}.ra-list b{color:var(--link)}.ra-list small{color:var(--soft);font-size:15px}.ra-list strong{font-weight:600;overflow-wrap:anywhere}
 .ra-sum{display:grid;gap:8px;margin:16px 0}.ra-sum div{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 12px;align-items:center;font-size:15px}.ra-sum span{grid-column:1}.ra-sum i{grid-column:1;height:10px;border-radius:9px;background:linear-gradient(90deg,var(--blue),#8f6bff);min-width:4px}.ra-sum b{grid-column:2;grid-row:1/3;text-align:right;font-size:18px}
 .ra-sw{display:inline-block;width:30px;height:30px;border-radius:9px;vertical-align:middle;margin-left:10px;border:1px solid var(--line)}@media(max-width:460px){.ra-in{grid-template-columns:minmax(0,1fr)}}
@@ -249,19 +256,22 @@
     function climb(points) { const p = H.querySelector('.ra-p'), g = H.querySelector('.ra-me'), t = H.querySelector('.ra-m'), L = p.getTotalLength(), from = at, to = points / (N * 100), s = performance.now(); cancelAnimationFrame(raf); at = to;
       const put = v => { const q = p.getPointAtLength(L * v); g.setAttribute('transform', `translate(${q.x} ${q.y - 8})`); t.textContent = `${num(Math.round(v * TOP))} m`; }; if (still() || from === to) { put(to); return; } const f = now => { const k = Math.min(1, (now - s) / 1100), e = 1 - (1 - k) ** 3; put(from + (to - from) * e); if (k < 1 && !dead) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); }
     const stopClock = () => { clearInterval(clock); clock = 0; };
+    // days in a row is kept as S.run {n, day}, because old results are deleted after 60 days. Without it, count the saved days.
+    const climbed = d => !!(S.days[d + 'ddd'] || S.days[d + 'wdd']);
+    const streak = d => { const r = S.run; if (r) return r.day === d || r.day === d - 1 ? r.n : 0; let n = 0; for (let k = climbed(d) ? d : d - 1; climbed(k); k--) n++; return n; };
     function start() {
-      stopClock(); const d = today(), done = S.days[d + S.opt], n = d - START + 1; let run = 0; for (let k = done ? d : d - 1; S.days[k + 'ddd'] || S.days[k + 'wdd']; k--) run++;
-      root.replaceChildren(H, el(`<section class="card"><span class="tag">Climb number ${n}</span><h2 style="margin:12px 0 6px">Today's climb</h2><p>Seven questions. Each one has lots of right answers, and <b>any</b> right answer moves you up. The ones that people forget take you much higher. Can you reach the top of Ben Nevis?</p><p style="margin-bottom:4px">What does your class do?</p><div class="row" role="group" aria-label="What does your class do?"><button class="chip" type="button" data-o="ddd">Databases</button><button class="chip" type="button" data-o="wdd">Web</button></div><label style="display:flex;gap:10px;align-items:center;min-height:48px;margin:8px 0"><input type="checkbox" id="ra-timed" style="width:22px;height:22px;accent-color:var(--blue)" ${S.timed ? 'checked' : ''}> ${SECS} seconds for each question</label><div class="row"><button class="btn ra-go" type="button">${done ? 'See my result' : "Start today's climb"}</button><button class="btn alt ra-pr" type="button">Practice climb</button></div>${run ? `<p style="margin:16px 0 0">Days in a row: <b>${run}</b>. Best climb: <b>${num(metres(S.best))} m</b></p>` : ''}</section>`), el('<p style="color:var(--soft);font-size:15px">Everyone who picks the same option gets the same climb each day. We chose how rare each answer is. It is not based on what other players type.</p>'));
+      stopClock(); const d = today(), done = S.days[d + S.opt], n = d - START + 1, run = streak(d);
+      root.replaceChildren(H, el(`<section class="card"><span class="tag">Climb number ${n}</span><h2 style="margin:12px 0 6px">Today's climb</h2><p>Seven questions. Each one has lots of right answers, and <b>any</b> right answer moves you up. The ones that people forget take you much higher. Can you reach the top of Ben Nevis?</p><p><b>Best once you have done the whole topic.</b></p><p style="margin-bottom:4px">What does your class do?</p><div class="row" role="group" aria-label="What does your class do?"><button class="chip" type="button" data-o="ddd">Databases</button><button class="chip" type="button" data-o="wdd">Web</button></div><label style="display:flex;gap:10px;align-items:center;min-height:48px;margin:8px 0"><input type="checkbox" id="ra-timed" style="width:22px;height:22px;accent-color:var(--blue)" ${S.timed ? 'checked' : ''}> ${SECS} seconds for each question</label><div class="row"><button class="btn ra-go" type="button">${done ? 'See my result' : "Start today's climb"}</button><button class="btn alt ra-pr" type="button">Practice climb</button></div>${run ? `<p style="margin:16px 0 0">Days in a row: <b>${run}</b>. Best climb: <b>${num(metres(S.best))} m</b></p>` : ''}</section>`), el('<p style="color:var(--soft);font-size:15px">Everyone who picks the same option gets the same climb each day. We chose how rare each answer is. It is not based on what other players type.</p>'));
       at = 0; climb(0); root.querySelectorAll('[data-o]').forEach(b => { b.classList.toggle('on', b.dataset.o === S.opt); b.setAttribute('aria-pressed', b.dataset.o === S.opt); b.onclick = () => { S.opt = b.dataset.o; save(); start(); }; });
       root.querySelector('#ra-timed').onchange = e => { S.timed = e.target.checked; save(); };
-      root.querySelector('.ra-go').onclick = () => { const Q = daily(d, S.opt); if (done) finish(Q, done, d); else run7(Q, d); };
+      root.querySelector('.ra-go').onclick = () => { const D = today(); if (D !== d && (done || S.days[D + S.opt])) { start(); return; } const Q = daily(D, S.opt); if (done) finish(Q, done, D); else run7(Q, D); };
       root.querySelector('.ra-pr').onclick = () => run7(shuffle(PROMPTS.filter(p => p.t === 'core' || p.t === S.opt)).slice(0, N), 0);
     }
     function run7(Q, day) { const got = []; at = 0; climb(0); ask(Q, got, day); }
     function ask(Q, got, day) {
       const i = got.length, P = Q[i]; let left = SECS;
-      const c = el(`<section class="card"><div class="ra-top"><span>Question ${i + 1} of ${N}</span><span class="ra-s"></span></div>${S.timed ? '<div class="ra-time"><i></i></div>' : ''}<h2 class="ra-q">${esc(P.q)}</h2><form class="ra-in"><input id="ra-ans" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="70" aria-label="Your answer" ${P.hint ? `placeholder="${P.hint}"` : ''}><button class="btn" type="submit">Go</button></form><p class="fb no" role="status"></p><div class="row"><button class="btn alt ra-skip" type="button">Skip this one</button></div></section>`);
-      root.replaceChildren(H, c); const inp = c.querySelector('input'), fb = c.querySelector('.fb'); inp.focus({preventScroll: true});
+      const c = el(`<section class="card"><div class="ra-top"><span>Question ${i + 1} of ${N}</span><span class="ra-up">${num(metres(got.reduce((n, x) => n + x.p, 0)))} m up</span><span class="ra-s"></span></div>${S.timed ? '<div class="ra-time"><i></i></div>' : ''}<h2 class="ra-q">${esc(P.q)}</h2><form class="ra-in"><input id="ra-ans" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="70" aria-label="Your answer" ${P.hint ? `placeholder="${P.hint}"` : ''}><button class="btn" type="submit">Go</button></form><p class="fb no" role="status"></p><div class="row"><button class="btn alt ra-skip" type="button">Skip this one</button></div></section>`);
+      root.replaceChildren(H, c); const inp = c.querySelector('input'), fb = c.querySelector('.fb'); inp.focus({preventScroll: true}); if (H.getBoundingClientRect().top < 66) H.scrollIntoView({block: 'start'}); // keep the height and the question clear of the header
       const end = r => { stopClock(); got.push(r); answer(Q, got, day); };
       if (S.timed) { const b = c.querySelector('.ra-time i'), s = c.querySelector('.ra-s'), show = () => { b.style.transform = `scaleX(${left / SECS})`; b.classList.toggle('low', left <= 8); s.textContent = `${left} s`; }; show(); clock = setInterval(() => { if (document.hidden) return; left--; show(); if (left <= 0) end({p: 0, n: '', late: true}); }, 1000); }
       c.querySelector('form').onsubmit = e => { e.preventDefault(); if (!inp.value.trim()) return; const r = check(P, inp.value); if (r.no) { fb.textContent = ''; void fb.offsetWidth; fb.textContent = r.no; inp.select(); return; } end({p: r.p, n: r.n, why: r.why, spell: r.spell, col: r.col}); };
@@ -277,7 +287,7 @@
       if (r.p >= 100 && typeof MOTION !== 'undefined') MOTION.burst(c.querySelector('.ra-got'));
       c.querySelector('.ra-next').onclick = () => { if (!last) { ask(Q, got, day); return; } if (day) { S.days[day + S.opt] = got.map(g => ({p: g.p, n: g.n})); for (const k in S.days) if (parseInt(k) < day - 60) delete S.days[k]; } S.best = Math.max(S.best, sum); save(); finish(Q, got, day); };
       // finishing question seven counts straight away, even if the page is closed here
-      if (last && day) { S.days[day + S.opt] = got.map(g => ({p: g.p, n: g.n})); S.best = Math.max(S.best, sum); save(); }
+      if (last && day) { if (S.run?.day !== day) S.run = {n: streak(day) + (climbed(day) ? 0 : 1), day}; S.days[day + S.opt] = got.map(g => ({p: g.p, n: g.n})); S.best = Math.max(S.best, sum); save(); }
       c.scrollIntoView({block: 'nearest'});
     }
     function finish(Q, got, day) {

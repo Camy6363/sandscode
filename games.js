@@ -215,7 +215,7 @@ const GAMES = [];
         if (turn > 1 && !box.classList.contains('shopping')) { const r = $('.mg-ques').getBoundingClientRect(); if (r.top < $('.mg-hud').getBoundingClientRect().bottom - 4 || card.bs[3].getBoundingClientRect().bottom > innerHeight) nearby($('.mg-ques'), 'start'); }
       };
       const answer = (ok, b) => {
-        if (reading || over) return; reading = true; card.lock(); if (!ok) card.wrong(b); card.reveal(); seen.push(q);
+        if (reading || over) return; reading = true; card.lock(); if (!ok) card.wrong(b); card.reveal(); seen.push(q); if (!ok || !card.used) AGAIN.saw(q, ok); // a miss comes back another day, see next.js
         const r = settle(s, ok);
         if (ok) { pop('+' + gbp(r.money)); beep(520, 660, ...(s.streak > 2 ? [780] : [])); const p = $('.mg-pack'); p.classList.remove('run'); p.getBoundingClientRect(); p.classList.add('run'); }
         else { missed.push(q); again.push({q, at: turn + 4 + (Math.random() * 3 | 0)}); if (r.money) pop('−' + gbp(-r.money), 1); beep(220, 170); box.classList.add('mg-bump'); keep.after(400, () => box.classList.remove('mg-bump')); }

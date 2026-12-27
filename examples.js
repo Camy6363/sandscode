@@ -130,9 +130,9 @@ import random
 dice = random.randint(1, 6)
 == sdd|Round
 --py
-price = round(3.14159, 2)
+price = round(4.6789, 2)
 --text
-price is now 3.14.
+price is now 4.68.
 == sdd|Length
 --py
 length = len("Aberdeen")
@@ -366,7 +366,7 @@ WHERE walkID = "GL042";
 --text
 Without WHERE, every walk would be deleted.
 == ddd|Testing SQL
-You expect 4 easy walks. The query returns 6, so the condition is wrong.
+You expect 4 easy walks. The query returns 6, so there is a mistake in the query.
 == ddd|Fitness for purpose
 "The database is not fit for purpose because visitors cannot search for walks by difficulty."
 == ddd|Accuracy of output

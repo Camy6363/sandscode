@@ -1,9 +1,9 @@
 .tch{background:#141a45;color:#eef1ff;border-radius:20px;padding:clamp(16px,2.6vw,26px);margin:0 0 22px}
-.tch-top{display:flex;gap:14px;align-items:center}.tch-top svg{flex:none}.tch .tch-h{font-size:21px;margin:0;padding:0;color:#fff;display:block;border:0}.tch .tch-h::before{content:none}.tch p{max-width:none;margin:0}.tch-top p{color:#bcc7ff;font-size:14px}
+.tch-top{display:flex;gap:14px;align-items:center}.tch-top svg{flex:none}.tch-top>div{flex:1}.tch.small{padding-block:14px 6px}.small>:is(.tch-code,.tch-note,.tch-cap,.tch-bar,.tch-ai){display:none}.tch.small details{margin-top:4px}.tch .tch-h{font-size:21px;margin:0;padding:0;color:#fff;display:block;border:0}.tch .tch-h::before{content:none}.tch p{max-width:none;margin:0}.tch-top p{color:#bcc7ff;font-size:14px}
 .tch-code{font:clamp(15px,2.6vw,22px)/1.7 "Fira Code",Consolas,monospace;font-variant-ligatures:none;background:#0b0f2b;border-radius:14px;padding:20px;margin:16px 0 0;white-space:pre;overflow-x:auto;min-height:92px;color:#fff}
 .tch-code.dim{color:#98a4dd}.tch-code mark{background:#ffd166;color:#14183a;border-radius:5px;padding:2px 3px;margin:0 -3px;font-weight:500}
 .tch .tch-note{min-height:26px;margin-top:10px;font-weight:600;color:#ffd166}
 .tch .tch-cap{font-size:clamp(17px,2.4vw,20px);line-height:1.5;min-height:3em;margin:6px 0 12px;color:#a9b4e8}.tch-cap .on{color:#fff}
-.tch-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center}.tch-play{min-width:112px}.tch-bar input{width:100%;accent-color:#ffd166;height:44px}.tch-time{font-size:14px;color:#bcc7ff}.tch .btn.alt{background:#2c3678;color:#fff;min-width:62px}
+.tch-bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center}.tch-play{min-width:96px}.tch-bar input{width:100%;accent-color:#ffd166;height:44px}.tch-time{font-size:14px;color:#bcc7ff}.tch .btn.alt{background:#2c3678;color:#fff;min-width:62px}
 .tch details{margin-top:12px}.tch summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#c9d3ff}.tch .tch-ai{font-size:13px;color:#aab5ea;margin-top:6px}
-@media(max-width:480px){.tch-bar{grid-template-columns:1fr auto auto}.tch-bar input{grid-column:1/-1;grid-row:1}}
+@media(max-width:480px){.tch-top{gap:10px}.tch .tch-h{font-size:17px}.tch-play{min-width:76px;padding:8px 12px}}
