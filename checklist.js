@@ -3,7 +3,7 @@
 // The term names are the ones the course uses. The definitions are written for SandsCode.
 const CHECKLIST = (() => { const out = []; `
 @sdd|Development process
-Iterative | You can go back to an earlier stage and change it when you find a problem later on. | process
+Iterative | Earlier stages can be repeated. If you find a problem later on, you go back, fix it and carry on. | process
 Analysis | Work out the purpose and the functional requirements. | process
 Design | Plan the solution before writing any code. | process
 Implementation | Turn the design into working code. | process
@@ -37,7 +37,7 @@ Simple condition | A condition with only one comparison, such as age > 12. | sel
 Complex condition | Two or more simple conditions joined by a logical operator. | logical-operators
 Logical operators | AND, OR and NOT. AND needs both sides to be true. OR needs at least one. NOT swaps true and false. | logical-operators
 Fixed loop | Repeats code a set number of times. | fixed-loops
-Conditional loop | Repeats code until a condition is met. The number of repeats is not known at the start. | conditional-loops
+Conditional loop | Repeats code while a condition is true, or until it becomes true. The number of repeats is not known at the start. | conditional-loops
 Predefined function | Code that is already written and built into the language, ready for you to use. | functions
 Random | A predefined function that gives a random number between two limits. | functions
 Round | A predefined function that rounds a real number to a chosen number of decimal places. | functions
@@ -49,7 +49,7 @@ Traversing a 1-D array | Uses a loop to visit every value in an array, from firs
 @sdd|Testing
 Test table | A table of test data with the expected result and the actual result. | test-data
 Normal test data | Sensible data inside the limits. It should be accepted. | test-data
-Extreme test data | Data on the edge of what is allowed. It should be accepted. | test-data
+Extreme test data | The lowest and highest values that are allowed. It should be accepted. | test-data
 Exceptional test data | Data that is not allowed. It should be rejected. | test-data
 Syntax error | A mistake in the rules of the language, so the program will not run. | errors
 Execution error | A mistake that makes the program crash while it is running. | errors
@@ -177,12 +177,14 @@ document.head.append(el(`<style>
 .ck-bar{display:grid;gap:14px;margin-bottom:18px}.ck-bar p{margin:0}.ck-m{display:flex;height:12px;border-radius:12px;overflow:hidden;background:var(--panel)}.ck-m i{display:block;transition:width .3s}
 .ck h2{margin:30px 0 10px}.ck ul{list-style:none;padding:0;margin:0;max-width:none}.ck li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding:16px 4px;border-top:1px solid var(--line);margin:0;max-width:none}.ck li:first-child{border:0}.ck li>div:first-child b{font-size:18px}.ck li p{margin:2px 0 0}.ck li a{display:inline-flex;align-items:center;min-height:44px}
 .ck-r{display:flex;gap:6px}.ck-r button{min-height:44px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:none;color:inherit;font:inherit;font-size:15px;cursor:pointer}.ck-r button[aria-pressed=true]{color:#fff;font-weight:500}.ck-r .r1[aria-pressed=true]{background:#b23a3a;border-color:#b23a3a}.ck-r .r2[aria-pressed=true]{background:#a35a12;border-color:#a35a12}.ck-r .r3[aria-pressed=true]{background:#23794a;border-color:#23794a}
-.ck.hide li:not(.open) p{display:none}.ck .peek{display:none}.ck.hide .peek{display:inline-flex;align-items:center;min-height:44px;border:0;background:none;padding:0 16px 0 0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}.ck.hide li.open .peek{display:none}
+.ck-ex{grid-column:1/-1;display:none;gap:14px;background:var(--panel);border-radius:18px;padding:18px 20px;min-width:0}.ck li.eg .ck-ex{display:grid}.ck-ex p{margin:0!important}.ck-ex pre{margin:6px 0 0;padding:14px 16px;border-radius:12px;background:#141a45;color:#eef0ff;overflow-x:auto;font-size:15px}.ck-ex pre code{padding:0;margin:0;background:none;color:inherit;font-size:inherit}.ck-code{min-width:0}.ck-code small{font-weight:500;font-size:15px}.ck-ex table{margin:0}
+.ck .egb{border:0;background:none;padding:0;margin-right:22px;min-height:44px;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}@media(min-width:900px){.ck-ex:has(.ck-code+.ck-code){grid-template-columns:repeat(2,minmax(0,1fr))}.ck-ex:has(.ck-code+.ck-code)>:not(.ck-code){grid-column:1/-1}}
+.ck.hide li:not(.open) .def,.ck.hide li:not(.open) .egb,.ck.hide li:not(.open) .ck-ex{display:none}.ck .peek{display:none}.ck.hide .peek{display:inline-flex;align-items:center;min-height:44px;border:0;background:none;padding:0 16px 0 0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}.ck.hide li.open .peek{display:none}
 @media(max-width:760px){.ck li{grid-template-columns:minmax(0,1fr)}.ck-r button{flex:1;padding:0 6px}}
 </style>`));
 function checklist() {
   const S = {area: 'all', only: false, hide: false, marks: {}, ...store.get('check', {})}, save = () => store.set('check', S), key = (g, x) => `${g.t}:${x.n}:${g.h}`;
-  main.innerHTML = banner({i: 'exam', h: 'Course checklist', p: 'Every term in the course, with a definition to learn.', back: ['papers', 'Exam and past papers']});
+  main.innerHTML = banner({i: 'exam', h: 'Course checklist', p: 'Every term in the course, with a definition to learn and an example.', back: ['papers', 'Exam and past papers']});
   const w = el('<div class="wrap"></div>'); main.append(w);
   const names = {all: 'All', sdd: 'Software', cs: 'Systems', ddd: 'Databases', wdd: 'Web'};
   const bar = el(`<div class="card ck-bar"><p>Mark how well you know each one. Everyone does Software and Systems. You also do Databases <b>or</b> Web.</p><div class="row" role="group" aria-label="Show">${Object.entries(names).map(([k, n]) => `<button class="chip" type="button" data-a="${k}">${n}</button>`).join('')}</div><div class="row"><button class="chip" type="button" data-s="hide">Hide definitions</button><button class="chip" type="button" data-s="only">Only what I need to learn</button></div><div class="ck-m" aria-hidden="true"><i style="background:#23794a"></i><i style="background:#e07b39"></i><i style="background:#c94b4b"></i></div><p role="status"></p></div>`), list = el('<div class="card ck"></div>'); w.append(bar, list);
@@ -194,8 +196,8 @@ function checklist() {
     list.classList.toggle('hide', S.hide); list.replaceChildren(); let last = '';
     for (const g of shown()) { const a = g.a.filter(x => !S.only || S.marks[key(g, x)] !== 3); if (!a.length) continue;
       list.append(el(`<h2${last ? '' : ' style="margin-top:0"'}>${S.area === 'all' ? names[g.t] + ': ' + (/^[A-Z][a-z]/.test(g.h) ? g.h[0].toLowerCase() + g.h.slice(1) : g.h) : g.h}</h2>`)); last = g.t; const u = el('<ul></ul>'); list.append(u);
-      for (const x of a) { const k = key(g, x), li = el(`<li><div><b>${esc(x.n)}</b><p>${esc(x.d)}</p><button class="peek" type="button">Show definition</button><a href="#${x.l}">Open the lesson</a></div><div class="ck-r" role="group" aria-label="${esc(x.n)}"><button class="r1" type="button">Not yet</button><button class="r2" type="button">Nearly</button><button class="r3" type="button">Know it</button></div></li>`), B = [...li.querySelectorAll('.ck-r button')], mark = () => B.forEach((b, i) => b.setAttribute('aria-pressed', S.marks[k] === i + 1)); mark();
-        B.forEach((b, i) => b.onclick = () => { if (S.marks[k] === i + 1) delete S.marks[k]; else S.marks[k] = i + 1; save(); mark(); count(); }); li.querySelector('.peek').onclick = () => li.classList.add('open'); u.append(li); } }
+      for (const x of a) { const k = key(g, x), ex = typeof EXAMPLES === 'undefined' ? '' : EXAMPLES[`${g.t}|${x.n}|${g.h}`] || EXAMPLES[`${g.t}|${x.n}`], li = el(`<li><div><b>${esc(x.n)}</b><p class="def">${esc(x.d)}</p><button class="peek" type="button">Show definition</button>${ex ? '<button class="egb" type="button" aria-expanded="false">Show example</button>' : ''}<a href="#${x.l}">Open the lesson</a></div><div class="ck-r" role="group" aria-label="${esc(x.n)}"><button class="r1" type="button">Not yet</button><button class="r2" type="button">Nearly</button><button class="r3" type="button">Know it</button></div>${ex ? `<div class="ck-ex">${exampleHTML(ex)}</div>` : ''}</li>`), B = [...li.querySelectorAll('.ck-r button')], mark = () => B.forEach((b, i) => b.setAttribute('aria-pressed', S.marks[k] === i + 1)); mark();
+        B.forEach((b, i) => b.onclick = () => { if (S.marks[k] === i + 1) delete S.marks[k]; else S.marks[k] = i + 1; save(); mark(); count(); }); const eb = li.querySelector('.egb'); if (eb) eb.onclick = () => { const on = li.classList.toggle('eg'); eb.textContent = on ? 'Hide example' : 'Show example'; eb.setAttribute('aria-expanded', on); }; li.querySelector('.peek').onclick = () => li.classList.add('open'); u.append(li); } }
     if (!last) list.append(el('<p>You know every term here. Pick another area, or try the <a href="#practice-paper">practice paper</a>.</p>')); count();
   }
   bar.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { S.area = b.dataset.a; save(); draw(); }); bar.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { S[b.dataset.s] = !S[b.dataset.s]; save(); draw(); }); draw();
